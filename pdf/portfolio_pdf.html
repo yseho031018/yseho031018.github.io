@@ -1,0 +1,2297 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>윤세호 · Backend Engineering Portfolio 2026</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+
+      :root {
+        --paper: #faf9f6;
+        --white: #ffffff;
+        --ink: #0f172a;
+        --ink-sub: #334155;
+        --ink-muted: #64748b;
+        --line: #dce1ea;
+        --line-strong: #b8c2d1;
+        --code-bg: #111827;
+
+        /* Default Chapter Accent: Architectural Cobalt */
+        --ch: #1d4ed8;
+        --ch-soft: #eff4ff;
+        --ch-border: #c7d7fe;
+
+        /* Project Signature Swatches */
+        --teal: #0f766e;
+        --teal-soft: #eef8f6;
+        --teal-border: #b8e3dc;
+
+        --indigo: #4338ca;
+        --indigo-soft: #f0f1fe;
+        --indigo-border: #c7cdfc;
+
+        --copper: #b45309;
+        --copper-soft: #fdf5ec;
+        --copper-border: #f2d4b3;
+
+        --warn-bg: #fff7ed;
+        --warn-border: #fed7aa;
+        --warn-ink: #9a3412;
+      }
+
+      * {
+        box-sizing: border-box;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #cbd5e1;
+        color: var(--ink);
+        font-family:
+          'Pretendard Variable',
+          'Pretendard',
+          'Malgun Gothic',
+          -apple-system,
+          sans-serif;
+        word-break: keep-all;
+      }
+
+      a {
+        color: var(--ch);
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .mono {
+        font-family: 'JetBrains Mono', Consolas, monospace;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* A4 Portrait Fixed Page */
+      .page {
+        width: 210mm;
+        height: 297mm;
+        margin: 0 auto;
+        background: var(--paper);
+        position: relative;
+        overflow: hidden;
+        page-break-after: always;
+        break-after: page;
+        display: flex;
+      }
+      .page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      /* Chapter Theme Overrides */
+      .ch-overview {
+        --ch: #1d4ed8;
+        --ch-soft: #eff4ff;
+        --ch-border: #c7d7fe;
+      }
+      .ch-lostquest {
+        --ch: #0f766e;
+        --ch-soft: #eef8f6;
+        --ch-border: #b8e3dc;
+      }
+      .ch-codingedu {
+        --ch: #4338ca;
+        --ch-soft: #f0f1fe;
+        --ch-border: #c7cdfc;
+      }
+      .ch-mymusic {
+        --ch: #b45309;
+        --ch-soft: #fdf5ec;
+        --ch-border: #f2d4b3;
+      }
+      .ch-archive {
+        --ch: #1e293b;
+        --ch-soft: #f1f5f9;
+        --ch-border: #cbd5e1;
+      }
+
+      /* Left Architectural Spine Strip (Distinctive Visual Marker per Chapter) */
+      .spine {
+        width: 4.5mm;
+        height: 100%;
+        background: var(--ch);
+        flex-shrink: 0;
+      }
+
+      /* ==================== COVER PAGE (ASMMETRIC SWISS TWO-TONE) ==================== */
+      .page-cover {
+        flex-direction: column;
+        background: var(--paper);
+      }
+      .cover-top-band {
+        flex: 1.32;
+        padding: 15mm 17mm 11mm 17mm;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+      }
+      .cover-meta-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 8.5pt;
+        letter-spacing: 0.14em;
+        color: var(--ink-muted);
+        border-bottom: 1.5px solid var(--ink);
+        padding-bottom: 3.5mm;
+      }
+      .cover-title-block {
+        margin-top: 8mm;
+      }
+      .cover-badge {
+        display: inline-block;
+        background: #1d4ed8;
+        color: #ffffff;
+        font-size: 8pt;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        padding: 1.4mm 3.2mm;
+        border-radius: 3px;
+      }
+      .cover-name-row {
+        display: flex;
+        align-items: baseline;
+        gap: 4mm;
+        margin-top: 7mm;
+      }
+      .cover-h1 {
+        font-size: 40pt;
+        line-height: 1.08;
+        font-weight: 800;
+        letter-spacing: -0.035em;
+        color: var(--ink);
+        margin: 0;
+      }
+      .cover-en {
+        font-size: 14pt;
+        font-weight: 600;
+        color: #1d4ed8;
+        letter-spacing: 0.04em;
+      }
+      .cover-subtitle {
+        font-size: 17pt;
+        font-weight: 700;
+        line-height: 1.38;
+        color: var(--ink);
+        margin: 6mm 0 0 0;
+        max-width: 156mm;
+      }
+      .cover-lead {
+        font-size: 10.2pt;
+        line-height: 1.68;
+        color: var(--ink-sub);
+        margin: 3.5mm 0 0 0;
+        max-width: 152mm;
+      }
+      .cover-datum {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 5mm;
+        border-top: 1px solid var(--line-strong);
+        padding-top: 5mm;
+        margin-top: 8mm;
+      }
+      .cover-datum-item strong {
+        display: block;
+        font-size: 17pt;
+        font-weight: 800;
+        color: var(--ink);
+      }
+      .cover-datum-item span {
+        display: block;
+        margin-top: 1mm;
+        font-size: 8.4pt;
+        color: var(--ink-muted);
+      }
+
+      .cover-bottom-band {
+        flex: 0.92;
+        background: #0f172a;
+        color: #f1f5f9;
+        padding: 11mm 17mm 13mm 17mm;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        border-top: 3.5px solid #1d4ed8;
+      }
+      .cover-ch-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4.5mm;
+        margin-top: 4mm;
+      }
+      .cover-ch-card {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-top-width: 3px;
+        border-radius: 4px;
+        padding: 4.5mm 4.2mm;
+      }
+      .cover-ch-card .ch-num {
+        font-size: 7.5pt;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+      }
+      .cover-ch-card h3 {
+        margin: 1.8mm 0 1.2mm 0;
+        font-size: 12pt;
+        font-weight: 800;
+        color: #ffffff;
+      }
+      .cover-ch-card p {
+        margin: 0;
+        font-size: 8.1pt;
+        line-height: 1.5;
+        color: #cbd5e1;
+      }
+      .cover-foot-row {
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
+        padding-top: 4.5mm;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 8.4pt;
+        color: #94a3b8;
+      }
+
+      /* ==================== CONTENT PAGE SHELL ==================== */
+      .page-body {
+        padding: 12mm 14mm 11mm 13.5mm;
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .running-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 3mm;
+        border-bottom: 1.5px solid var(--ink);
+        font-size: 7.8pt;
+        letter-spacing: 0.09em;
+        color: var(--ink-muted);
+        font-weight: 700;
+      }
+      .ch-pill {
+        display: inline-block;
+        background: var(--ch);
+        color: #ffffff;
+        padding: 0.8mm 2.4mm;
+        border-radius: 2px;
+        font-size: 7.4pt;
+        letter-spacing: 0.1em;
+      }
+
+      .running-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 3mm;
+        border-top: 1px solid var(--line-strong);
+        font-size: 7.7pt;
+        letter-spacing: 0.06em;
+        color: var(--ink-muted);
+      }
+      .running-footer .pg-num {
+        font-weight: 700;
+        color: var(--ch);
+      }
+
+      .content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        padding: 5mm 0 3.5mm 0;
+        gap: 4.2mm;
+      }
+
+      /* Section Heading (Swiss Sharp Rule Style) */
+      .sec-head {
+        border-left: 3.5px solid var(--ch);
+        padding-left: 3.8mm;
+      }
+      .sec-label {
+        font-size: 7.8pt;
+        font-weight: 700;
+        letter-spacing: 0.13em;
+        color: var(--ch);
+        text-transform: uppercase;
+        margin: 0;
+      }
+      .page-title {
+        font-size: 18pt;
+        line-height: 1.24;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        margin: 1.2mm 0 0 0;
+        color: var(--ink);
+      }
+      .page-lead {
+        font-size: 9.5pt;
+        line-height: 1.52;
+        color: var(--ink-sub);
+        margin: 1.2mm 0 0 0;
+      }
+
+      /* Architectural Panels (Crisp 4px radius, Hairline borders) */
+      .panel {
+        background: var(--white);
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        padding: 4mm 4.5mm;
+      }
+      .panel-accent {
+        background: var(--ch-soft);
+        border: 1px solid var(--ch-border);
+        border-left: 3px solid var(--ch);
+        border-radius: 4px;
+        padding: 3.6mm 4.5mm;
+      }
+      .panel-warn {
+        background: var(--warn-bg);
+        border: 1px solid var(--warn-border);
+        border-left: 3px solid var(--warn-ink);
+        border-radius: 4px;
+        padding: 3.6mm 4.5mm;
+      }
+      .panel-dark {
+        background: #0f172a;
+        color: #f1f5f9;
+        border-radius: 4px;
+        padding: 4.5mm 5mm;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3.8mm;
+      }
+      .grid-3 {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 3.2mm;
+      }
+      .grid-7-5 {
+        display: grid;
+        grid-template-columns: 7fr 5fr;
+        gap: 4mm;
+      }
+
+      .kicker {
+        font-size: 7.4pt;
+        font-weight: 700;
+        letter-spacing: 0.11em;
+        color: var(--ch);
+        text-transform: uppercase;
+        margin: 0 0 1.4mm 0;
+      }
+      .kicker-warn {
+        color: var(--warn-ink);
+      }
+      .kicker-muted {
+        color: var(--ink-muted);
+      }
+
+      .h3 {
+        font-size: 10.8pt;
+        font-weight: 700;
+        margin: 0 0 1.4mm 0;
+        color: var(--ink);
+        line-height: 1.35;
+      }
+      .p {
+        font-size: 9pt;
+        line-height: 1.56;
+        margin: 0;
+        color: var(--ink-sub);
+      }
+      .p-sm {
+        font-size: 8.4pt;
+        line-height: 1.5;
+        margin: 0;
+        color: var(--ink-sub);
+      }
+
+      /* Swiss Rule Tables */
+      table.spec {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 8.5pt;
+        background: var(--white);
+        border-top: 1.8px solid var(--ink);
+        border-bottom: 1.2px solid var(--ink);
+      }
+      table.spec th {
+        text-align: left;
+        font-size: 7.7pt;
+        font-weight: 700;
+        color: var(--ink-muted);
+        background: #f3f5f8;
+        padding: 2.5mm 3.2mm;
+        border-bottom: 1px solid var(--line-strong);
+      }
+      table.spec td {
+        padding: 2.5mm 3.2mm;
+        border-bottom: 1px solid var(--line);
+        color: var(--ink);
+        vertical-align: top;
+        line-height: 1.46;
+      }
+      table.spec tr:last-child td {
+        border-bottom: none;
+      }
+      table.spec td.bold {
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      table.spec td.code-cell {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 7.8pt;
+        font-weight: 700;
+        color: var(--ch);
+        white-space: nowrap;
+      }
+
+      /* Code Block (Midnight Slate, ASCII Non-Ligature) */
+      .code-box {
+        background: var(--code-bg);
+        color: #e2e8f0;
+        border-left: 3px solid var(--ch);
+        border-radius: 4px;
+        padding: 3.5mm 4.2mm;
+        font-family: 'JetBrains Mono', Consolas, monospace;
+        font-variant-ligatures: none;
+        font-feature-settings: "liga" 0, "calt" 0;
+        font-size: 7.5pt;
+        line-height: 1.54;
+        white-space: pre;
+        overflow: hidden;
+      }
+      .code-box .c-head {
+        color: #93c5fd;
+        font-size: 7.1pt;
+        margin-bottom: 1.8mm;
+        display: block;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        padding-bottom: 1.4mm;
+      }
+      .code-box .cm {
+        color: #94a3b8;
+      }
+      .code-box .kw {
+        color: #7dd3fc;
+        font-weight: 600;
+      }
+      .code-box .st {
+        color: #fde68a;
+      }
+
+      /* Stat Row */
+      .stat-strip {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4mm;
+      }
+      .stat-item {
+        border-top: 2px solid var(--ch);
+        padding-top: 2.2mm;
+      }
+      .stat-num {
+        font-size: 19pt;
+        font-weight: 800;
+        color: var(--ink);
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+      }
+      .stat-label {
+        font-size: 8.4pt;
+        font-weight: 700;
+        color: var(--ink);
+        margin-top: 1.2mm;
+      }
+      .stat-sub {
+        font-size: 7.7pt;
+        color: var(--ink-muted);
+        margin-top: 0.6mm;
+      }
+
+      /* Architecture Flow Banner */
+      .arch-band {
+        background: #0f172a;
+        color: #f1f5f9;
+        border-left: 3.5px solid var(--ch);
+        border-radius: 4px;
+        padding: 4mm 5mm;
+      }
+      .b-flow {
+        display: flex;
+        align-items: center;
+        gap: 3mm;
+        margin-top: 2.2mm;
+      }
+      .b-node {
+        flex: 1;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(255, 255, 255, 0.04);
+        border-radius: 4px;
+        padding: 2.8mm 2.8mm;
+        text-align: center;
+      }
+      .b-node.focus {
+        border-color: var(--ch);
+        background: rgba(255, 255, 255, 0.1);
+      }
+      .b-node strong {
+        display: block;
+        font-size: 8.3pt;
+        color: #ffffff;
+      }
+      .b-node span {
+        display: block;
+        font-size: 7.3pt;
+        color: #cbd5e1;
+        margin-top: 0.7mm;
+      }
+      .b-arrow {
+        color: #93c5fd;
+        font-size: 10.5pt;
+        font-weight: 700;
+      }
+      .b-note {
+        margin-top: 2.5mm;
+        font-size: 7.9pt;
+        color: #cbd5e1;
+      }
+
+      /* State Machine Row */
+      .state-flow {
+        display: flex;
+        align-items: center;
+        gap: 2mm;
+      }
+      .state-pill {
+        flex: 1;
+        background: var(--white);
+        border: 1px solid var(--line-strong);
+        border-radius: 4px;
+        padding: 2.4mm 1.8mm;
+        text-align: center;
+      }
+      .state-pill strong {
+        display: block;
+        font-size: 7.6pt;
+        font-family: 'JetBrains Mono', monospace;
+        color: var(--ink);
+      }
+      .state-pill span {
+        display: block;
+        font-size: 7pt;
+        color: var(--ink-muted);
+        margin-top: 0.5mm;
+      }
+      .state-pill.active {
+        border-color: var(--ch);
+        background: var(--ch-soft);
+      }
+
+      /* Screenshot Frame */
+      .shot-frame {
+        border: 1px solid var(--line-strong);
+        border-radius: 4px;
+        overflow: hidden;
+        background: var(--white);
+      }
+      .shot-frame img {
+        display: block;
+        width: 100%;
+        height: 58mm;
+        object-fit: cover;
+        object-position: top;
+      }
+      .shot-cap {
+        padding: 1.8mm 3.2mm;
+        font-size: 7.7pt;
+        color: var(--ink-muted);
+        border-top: 1px solid var(--line);
+        background: #f8fafc;
+      }
+
+      .bullet {
+        margin: 1.4mm 0 0 0;
+        padding-left: 4.2mm;
+        font-size: 8.6pt;
+        line-height: 1.54;
+        color: var(--ink-sub);
+      }
+      .bullet li {
+        margin-bottom: 0.9mm;
+      }
+
+      .swatch-dot {
+        display: inline-block;
+        width: 2.2mm;
+        height: 2.2mm;
+        border-radius: 2px;
+        margin-right: 1.6mm;
+        vertical-align: middle;
+      }
+
+      .link-row {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 7.7pt;
+        color: #1d4ed8;
+        word-break: break-all;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ==================== PAGE 01 : SWISS ARCHITECTURAL COVER ==================== -->
+    <section class="page page-cover">
+      <div class="cover-top-band">
+        <div class="cover-meta-row mono">
+          <span>YUN SEHO · BACKEND ENGINEERING MONOGRAPH</span>
+          <span>EDITION 2026 · 15 PAGES</span>
+        </div>
+
+        <div class="cover-title-block">
+          <span class="cover-badge mono">JAVA 21/25 · SPRING BOOT 3.5/4.1 · MYSQL</span>
+          <div class="cover-name-row">
+            <h1 class="cover-h1">윤세호</h1>
+            <span class="cover-en mono">SEHO YUN</span>
+          </div>
+          <p class="cover-subtitle">
+            실패 조건과 데이터 경계를 먼저 정의하고,<br />
+            코드와 자동화 테스트로 검증하는 백엔드 포트폴리오
+          </p>
+          <p class="cover-lead">
+            동시 요청 경합, 암호화 기반 1회용 검증, 외부 API 장애 격리, Spring Boot 4 마이그레이션,
+            무DB 음원 스트리밍 데몬까지 실제 저장소에서 재현 가능한 세 가지 백엔드 시스템을 정리했습니다.
+          </p>
+        </div>
+
+        <div class="cover-datum">
+          <div class="cover-datum-item">
+            <strong class="mono">03 Projects</strong>
+            <span>팀 백엔드 리드 2건 · 단독 멀티플랫폼 1건</span>
+          </div>
+          <div class="cover-datum-item">
+            <strong class="mono">55 Test Files</strong>
+            <span>LOST QUEST 50파일(456건 실행) · CodingEdu 5파일</span>
+          </div>
+          <div class="cover-datum-item">
+            <strong class="mono">325+ Commits</strong>
+            <span>설계 · 보안 · 테스트 · 실기기 패키징 완결</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cover-bottom-band">
+        <div>
+          <div class="mono" style="font-size: 7.8pt; letter-spacing: 0.14em; color: #93c5fd; font-weight: 700;">
+            CHAPTER INDEX — COLOR-CODED BY PROJECT
+          </div>
+          <div class="cover-ch-grid">
+            <div class="cover-ch-card" style="border-top-color: #14b8a6;">
+              <div class="ch-num mono" style="color: #5eead4;">CH.01 · 04–09P</div>
+              <h3>LOST QUEST</h3>
+              <p>분실물 매칭·보안 반환 플랫폼. DB 행 잠금, HMAC QR, 경찰청 캐시, Image Bomb 방어.</p>
+            </div>
+            <div class="cover-ch-card" style="border-top-color: #818cf8;">
+              <div class="ch-num mono" style="color: #a5b4fc;">CH.02 · 10–11P</div>
+              <h3>CodingEdu</h3>
+              <p>Spring Boot 4.1 LMS. 지연 CSRF 선로드, 16테이블 무결성, Gemini 멀티모델 폴백.</p>
+            </div>
+            <div class="cover-ch-card" style="border-top-color: #f59e0b;">
+              <div class="ch-num mono" style="color: #fcd34d;">CH.03 · 12P</div>
+              <h3>My Music</h3>
+              <p>100% 단독 음원 서버. 해시 ID, 4단계 커버 캐시, 8088 원격 제어 데몬 &amp; 3-플랫폼.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cover-foot-row mono">
+          <span>
+            GITHUB ·
+            <a href="https://github.com/yseho031018" style="color: #93c5fd;">github.com/yseho031018 ↗</a>
+          </span>
+          <span>CH.04 · 13–15P — EVIDENCE INDEX &amp; DECISIONS</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 02 : OVERVIEW 01 / SUMMARY ==================== -->
+    <section class="page ch-overview">
+      <div class="spine"></div>
+      <div class="page-body">
+        <div class="running-header mono">
+          <span><span class="ch-pill">OVERVIEW</span> &nbsp;윤세호 · BACKEND ENGINEER</span>
+          <span>MONOGRAPH · 2026</span>
+        </div>
+
+        <div class="content">
+          <div class="sec-head">
+            <p class="sec-label mono">01 / EXECUTIVE SUMMARY</p>
+            <h2 class="page-title">30초 만에 확인하는 백엔드 설계 역량</h2>
+            <p class="page-lead">
+              화면이 정상 동작하는 해피 패스보다 경합·위조·외부 장애 상황에서 데이터가 어떤 상태를 지켜야 하는지부터 설계합니다.
+            </p>
+          </div>
+
+          <div class="grid-7-5">
+            <div class="panel" style="display: flex; flex-direction: column; justify-content: center;">
+              <p class="kicker mono">ENGINEERING POSITIONING</p>
+              <h3 class="h3" style="font-size: 13pt;">
+                트랜잭션 경계와 실패 계약을<br />코드·테스트로 고정하는 개발자입니다.
+              </h3>
+              <p class="p" style="margin-top: 1.8mm;">
+                <strong>LOST QUEST</strong>에서 동시 반환 행 잠금·무저장 HMAC QR·외부 API 장애 격리를,
+                <strong>CodingEdu</strong>에서 Spring Boot 4.1 업그레이드·CSRF 선로드·16테이블 제약을,
+                <strong>My Music</strong>에서 무DB 음원 서버와 8088 원격 데몬을 직접 구축했습니다.
+              </p>
+            </div>
+
+            <div class="panel-dark" style="display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <p class="kicker mono" style="color: #93c5fd;">TARGET ROLE</p>
+                <div style="font-size: 13.5pt; font-weight: 800; color: #fff; margin-top: 1mm;">
+                  Junior Backend Engineer
+                </div>
+                <div style="font-size: 8.8pt; color: #cbd5e1; margin-top: 1.5mm;">
+                  Java 21/25 · Spring Boot · Spring Security · JPA · MySQL
+                </div>
+              </div>
+              <div style="border-top: 1px solid rgba(255,255,255,0.16); padding-top: 2.8mm; margin-top: 3.5mm; font-size: 8.1pt; color: #e2e8f0; line-height: 1.65;">
+                GitHub ·
+                <a href="https://github.com/yseho031018" style="color: #93c5fd;">github.com/yseho031018 ↗</a><br />
+                Live Demo ·
+                <a href="https://yseho031018.github.io/CodingEdu/demo/" style="color: #93c5fd;">CodingEdu Demo ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="stat-strip">
+            <div class="stat-item">
+              <div class="stat-num mono">03</div>
+              <div class="stat-label">선정 백엔드 프로젝트</div>
+              <div class="stat-sub">팀 프로젝트 백엔드 리드 2건 · 단독 풀스택 1건</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num mono">55파일</div>
+              <div class="stat-label">자동화 테스트 스위트</div>
+              <div class="stat-sub">LOST QUEST 50파일(456건 실행) · CodingEdu 5파일</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num mono">325+</div>
+              <div class="stat-label">검증된 Git 커밋</div>
+              <div class="stat-sub">설계 → 구현 → 회귀 테스트 → 배포 패키징</div>
+            </div>
+          </div>
+
+          <div>
+            <p class="kicker mono" style="margin-bottom: 1.8mm;">CORE CAPABILITIES &amp; VERIFIABLE EVIDENCE</p>
+            <table class="spec">
+              <thead>
+                <tr>
+                  <th style="width: 22%;">핵심 역량</th>
+                  <th style="width: 48%;">실제 서비스에서 구현·해결한 문제</th>
+                  <th style="width: 30%;">저장소 확인 파일</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="bold">동시성 &amp; 트랜잭션</td>
+                  <td>DB 비관적 행 잠금(findLocked), 오답 5회 영속화, 1회용 QR, 50 XP 멱등성, 이미지-글 원자 롤백</td>
+                  <td class="mono" style="font-size: 7.7pt;">ReturnConcurrencyTest.java</td>
+                </tr>
+                <tr>
+                  <td class="bold">보안 &amp; 인증</td>
+                  <td>무저장 HMAC-SHA256 QR, DB 기준 역할 재조회, Image Bomb 디코드 검증, XXE 차단, CSRF 선로드</td>
+                  <td class="mono" style="font-size: 7.7pt;">ReturnQrTokens · ImageDecodeValidator</td>
+                </tr>
+                <tr>
+                  <td class="bold">장애 격리 &amp; 캐시</td>
+                  <td>Lease 아웃바운드 호출 제한, LRU Single-flight + 24h Stale 캐시, Gemini 멀티모델 폴백</td>
+                  <td class="mono" style="font-size: 7.7pt;">PoliceListCache · GeminiAiService</td>
+                </tr>
+                <tr>
+                  <td class="bold">운영 &amp; 마이그레이션</td>
+                  <td>Spring Boot 3.4 → 4.1.1 업그레이드, GUI/Headless 8088 원격 데몬, Cloudflare HTTPS 패키징</td>
+                  <td class="mono" style="font-size: 7.7pt;">pom.xml · tools/ServerManager.java</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="panel-accent">
+            <p class="p-sm">
+              <strong>문서 구성 안내:</strong>
+              좌측 컬러 바로 챕터를 구분했습니다. <strong>코발트(02–03P)</strong> 전체 요약 →
+              <strong>틸(04–09P)</strong> LOST QUEST → <strong>인디고(10–11P)</strong> CodingEdu →
+              <strong>코퍼(12P)</strong> My Music → <strong>슬레이트(13–15P)</strong> 증거 인덱스·의사결정·연락처.
+              가상·추정 성능 수치 없이 실제 저장소 코드와 테스트 결과만 기록했습니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="running-footer mono">
+          <span>YUN SEHO · BACKEND ENGINEERING MONOGRAPH</span>
+          <span class="pg-num">02 / 15</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 03 : OVERVIEW 02 / SELECTED PROJECTS ==================== -->
+    <section class="page ch-overview">
+      <div class="spine"></div>
+      <div class="page-body">
+        <div class="running-header mono">
+          <span><span class="ch-pill">OVERVIEW</span> &nbsp;선정 3작품 비교 · 담당 경계</span>
+          <span>MONOGRAPH · 2026</span>
+        </div>
+
+        <div class="content">
+          <div class="sec-head">
+            <p class="sec-label mono">02 / SELECTED PROJECTS</p>
+            <h2 class="page-title">기술 나열보다 각 작품이 풀어야 했던 제약을 앞에 둡니다.</h2>
+            <p class="page-lead">
+              세 작품은 쓰기 정합성·외부 장애 격리(LOST QUEST), 보안·스키마·Boot 4 전환(CodingEdu), 단독 홈서버 운영(My Music)을 각각 다룹니다.
+            </p>
+          </div>
+
+          <div class="panel" style="border-left: 3.5px solid var(--teal);">
+            <div style="display: flex; justify-content: space-between; align-items: baseline;">
+              <div>
+                <span class="mono" style="font-size: 8.5pt; font-weight: 800; color: var(--teal);">CH.01 · 04–09P</span>
+                <strong style="font-size: 12.5pt; margin-left: 2.5mm;">LOST QUEST</strong>
+                <span style="font-size: 9pt; color: var(--ink-sub); margin-left: 1.5mm;">— 통합 분실물 매칭 · 보안 반환 플랫폼</span>
+              </div>
+              <span class="mono" style="font-size: 7.8pt; color: var(--ink-muted);">TEAM · 193커밋 · 2026.09–12</span>
+            </div>
+            <div class="grid-2" style="margin-top: 2.5mm; padding-top: 2.2mm; border-top: 1px solid var(--line);">
+              <div>
+                <div class="kicker mono" style="color: var(--teal); margin-bottom: 0.7mm;">MY OWNERSHIP</div>
+                <div class="p-sm">반환 행 잠금·HMAC QR, 경찰청 트래픽 가드·캐시, 이미지 디코드 검증, 50개 백엔드 테스트</div>
+              </div>
+              <div>
+                <div class="kicker mono" style="color: var(--teal); margin-bottom: 0.7mm;">ENGINEERING QUESTION</div>
+                <div class="p-sm" style="font-weight: 600; color: var(--ink);">“동시 반환 요청과 느린 경찰청 API에서도 정합성과 탐색을 어떻게 지킬까?”</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" style="border-left: 3.5px solid var(--indigo);">
+            <div style="display: flex; justify-content: space-between; align-items: baseline;">
+              <div>
+                <span class="mono" style="font-size: 8.5pt; font-weight: 800; color: var(--indigo);">CH.02 · 10–11P</span>
+                <strong style="font-size: 12.5pt; margin-left: 2.5mm;">CodingEdu</strong>
+                <span style="font-size: 9pt; color: var(--ink-sub); margin-left: 1.5mm;">— Spring Boot 4 기반 풀스택 코딩 학습 플랫폼</span>
+              </div>
+              <span class="mono" style="font-size: 7.8pt; color: var(--ink-muted);">TEAM · 103커밋 · 2026.03–10</span>
+            </div>
+            <div class="grid-2" style="margin-top: 2.5mm; padding-top: 2.2mm; border-top: 1px solid var(--line);">
+              <div>
+                <div class="kicker mono" style="color: var(--indigo); margin-bottom: 0.7mm;">MY OWNERSHIP</div>
+                <div class="p-sm">Spring Security 6 CSRF 선로드·RBAC, 16테이블 제약, Boot 4.1 전환, Gemini 폴백</div>
+              </div>
+              <div>
+                <div class="kicker mono" style="color: var(--indigo); margin-bottom: 0.7mm;">ENGINEERING QUESTION</div>
+                <div class="p-sm" style="font-weight: 600; color: var(--ink);">“Boot 4 전환과 지연 CSRF 환경에서 16개 LMS 테이블 무결성을 어떻게 지킬까?”</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" style="border-left: 3.5px solid var(--copper);">
+            <div style="display: flex; justify-content: space-between; align-items: baseline;">
+              <div>
+                <span class="mono" style="font-size: 8.5pt; font-weight: 800; color: var(--copper);">CH.03 · 12P</span>
+                <strong style="font-size: 12.5pt; margin-left: 2.5mm;">My Music</strong>
+                <span style="font-size: 9pt; color: var(--ink-sub); margin-left: 1.5mm;">— 무DB 음원 스트리밍 서버 &amp; 3-플랫폼 생태계</span>
+              </div>
+              <span class="mono" style="font-size: 7.8pt; color: var(--ink-muted);">SOLO 100% · 29커밋 · 2026.09–11</span>
+            </div>
+            <div class="grid-2" style="margin-top: 2.5mm; padding-top: 2.2mm; border-top: 1px solid var(--line);">
+              <div>
+                <div class="kicker mono" style="color: var(--copper); margin-bottom: 0.7mm;">MY OWNERSHIP</div>
+                <div class="p-sm">100% 단독 구현 — 해시 ID·4단계 커버 캐시 서버, 8088 제어 데몬, Android·Windows 앱</div>
+              </div>
+              <div>
+                <div class="kicker mono" style="color: var(--copper); margin-bottom: 0.7mm;">ENGINEERING QUESTION</div>
+                <div class="p-sm" style="font-weight: 600; color: var(--ink);">“DB 없는 홈서버와 모바일·데스크톱을 어떻게 끊김 없이 원격 제어할까?”</div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <p class="kicker mono" style="margin-bottom: 1.6mm;">CROSS-PROJECT COMPARISON MATRIX</p>
+            <table class="spec">
+              <thead>
+                <tr>
+                  <th style="width: 18%;">검토 항목</th>
+                  <th style="width: 30%; color: var(--teal);">LOST QUEST (04–09P)</th>
+                  <th style="width: 26%; color: var(--indigo);">CodingEdu (10–11P)</th>
+                  <th style="width: 26%; color: var(--copper);">My Music (12P)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="bold">아키텍처 경계</td>
+                  <td>OSIV off 계층 분리 · 외부 API 격리</td>
+                  <td>SSR+AJAX 하이브리드 · Boot 4.1</td>
+                  <td>8080 스트림 + 8088 제어 데몬</td>
+                </tr>
+                <tr>
+                  <td class="bold">데이터 · 보안</td>
+                  <td>행 잠금 · HMAC QR · 이미지 디코드</td>
+                  <td>16테이블 복합 UNIQUE · CSRF 선로드</td>
+                  <td>파일명 해시 ID · 4단계 커버 캐시</td>
+                </tr>
+                <tr>
+                  <td class="bold">핵심 실패 모드</td>
+                  <td>동시 오답·QR 경합 · 경찰청 장애</td>
+                  <td>첫 AJAX 403 · LLM 타임아웃/한도</td>
+                  <td>네트워크 전환 · 좀비 프로세스 정리</td>
+                </tr>
+                <tr>
+                  <td class="bold">검증 방식</td>
+                  <td>50파일(362 @Test / 456건) + MySQL IT</td>
+                  <td>Security 통합 테스트 · GitHub CI</td>
+                  <td>실기기 LAN/외부 IP · NSIS 빌드</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="running-footer mono">
+          <span>YUN SEHO · BACKEND ENGINEERING MONOGRAPH</span>
+          <span class="pg-num">03 / 15</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 04 : CH.01 LOST QUEST OVERVIEW ==================== -->
+    <section class="page ch-lostquest">
+      <div class="spine"></div>
+      <div class="page-body">
+        <div class="running-header mono">
+          <span><span class="ch-pill">CH.01 · LOST QUEST</span> &nbsp;시스템 경계 · 개요</span>
+          <span>JAVA 21 · SPRING BOOT 3.5 · MYSQL 8</span>
+        </div>
+
+        <div class="content">
+          <div class="sec-head">
+            <p class="sec-label mono">CHAPTER 01 / CASE STUDY</p>
+            <h2 class="page-title">LOST QUEST | 분실물 매칭·보안 반환 백엔드</h2>
+            <p class="page-lead">
+              민간 습득물·분실물과 경찰청 공공데이터를 통합 탐색하고, 비공개 특징·1회용 QR·관리자 승인까지 안전하게 연결한 서버입니다.
+            </p>
+          </div>
+
+          <div class="arch-band">
+            <div class="kicker mono" style="color: #5eead4; margin-bottom: 0.8mm;">SYSTEM &amp; RESPONSIBILITY BOUNDARY</div>
+            <div class="b-flow">
+              <div class="b-node">
+                <strong class="mono">PC · MOBILE WEB</strong>
+                <span>React 19 · Local AI · IndexedDB</span>
+              </div>
+              <span class="b-arrow" style="color: #5eead4;">→</span>
+              <div class="b-node focus">
+                <strong class="mono">SPRING BOOT 3.5 API</strong>
+                <span>JWT · Row Lock · HMAC QR · Guard</span>
+              </div>
+              <span class="b-arrow" style="color: #5eead4;">→</span>
+              <div class="b-node">
+                <strong class="mono">MYSQL 8 / LOST112</strong>
+                <span>Items · Returns · Images · Cache</span>
+              </div>
+            </div>
+            <p class="b-note">
+              느린 경찰청 API(LOST112)와 브라우저 로컬 AI를 핵심 반환 트랜잭션 경계에서 분리해, 외부 지연·장애가 자체 탐색과 반환을 막지 않도록 설계했습니다.
+            </p>
+          </div>
+
+          <div class="shot-frame">
+            <img src="../public/assets/projects/lost-quest/home.png" alt="LOST QUEST 실제 메인 화면" style="height: 59mm;" />
+            <div class="shot-cap">
+              LOST QUEST 실제 PC 웹 화면 — 자체 등록 물품 탐색 · 경찰청 통합 조회 · 로컬 AI 사진 비교 · 반환 관리 진입점
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <p class="kicker mono">THE PROBLEM</p>
+              <h3 class="h3">위조·중복 반환과 외부 API 지연이 핵심 리스크였습니다.</h3>
+              <p class="p">
+                반환 과정에서 오답 시도 제한이나 QR 검증이 동시 요청에 뚫리면 타인이 물품을 가로챌 수 있고,
+                평균 7~9초 걸리는 경찰청 API를 직접 노출하면 동시 접속 시 전체 검색이 마비될 위험이 있었습니다.
+              </p>
+            </div>
+            <div class="panel">
+              <p class="kicker mono">ENGINEERING GOAL</p>
+              <h3 class="h3">실패 경계를 DB 잠금·암호화·이중 캐시로 고정했습니다.</h3>
+              <p class="p">
+                오답 5회 영속 잠금, DB 원문 미저장 HMAC QR, Lease 트래픽 제한 + Single-flight 캐시,
+                Image Bomb 차단 디코드 검증을 도입하고 50개 테스트 파일로 회귀를 막았습니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="panel" style="padding: 3.2mm 4mm;">
+              <div class="kicker-muted mono" style="font-size: 7.2pt; font-weight: 700;">TEAM &amp; COMMITS</div>
+              <div style="font-size: 11pt; font-weight: 800; margin-top: 1mm;">팀 프로젝트 · 193+ 커밋</div>
+              <div class="p-sm">백엔드 및 실기기 패키징 주도</div>
+            </div>
+            <div class="panel" style="padding: 3.2mm 4mm;">
+              <div class="kicker-muted mono" style="font-size: 7.2pt; font-weight: 700;">PERIOD &amp; STACK</div>
+              <div style="font-size: 11pt; font-weight: 800; margin-top: 1mm;">2026.09 — 2026.12</div>
+              <div class="p-sm">Java 21 · Spring Boot 3.5 · MySQL 8</div>
+            </div>
+            <div class="panel" style="padding: 3.2mm 4mm;">
+              <div class="kicker-muted mono" style="font-size: 7.2pt; font-weight: 700;">VERIFIED REPO</div>
+              <div style="font-size: 8.1pt; font-weight: 700; margin-top: 1.6mm; white-space: nowrap;">
+                <a href="https://github.com/yseho031018/LOST_QUEST">github.com/yseho031018/LOST_QUEST ↗</a>
+              </div>
+              <div class="p-sm" style="margin-top: 0.7mm;">50개 백엔드 테스트 파일</div>
+            </div>
+          </div>
+
+          <div class="panel-accent">
+            <p class="p-sm">
+              <strong>담당 범위 vs 경계:</strong>
+              반환 상태 머신·행 잠금·무저장 HMAC QR, 경찰청 트래픽 가드·캐시·XXE 파서, 이미지 디코드 검증·DB 저장, OAuth2 연동,
+              50개 백엔드 테스트와 Cloudflare 3-터널 실기기 패키징을 주도했습니다. 브라우저 로컬 AI(Transformers.js)와 Python 실험 모듈은 별도 경계로 분리했습니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="running-footer mono">
+          <span>CH.01 · LOST QUEST</span>
+          <span class="pg-num">04 / 15</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 05 : CH.01 DOMAIN INVARIANTS ==================== -->
+    <section class="page ch-lostquest">
+      <div class="spine"></div>
+      <div class="page-body">
+        <div class="running-header mono">
+          <span><span class="ch-pill">CH.01 · LOST QUEST</span> &nbsp;도메인 불변식 · 실패 정책</span>
+          <span>RETURN STATE MACHINE</span>
+        </div>
+
+        <div class="content">
+          <div class="sec-head">
+            <p class="sec-label mono">CH.01 / DOMAIN INVARIANTS</p>
+            <h2 class="page-title">실패해야 하는 조건부터 명확히 정의했습니다.</h2>
+            <p class="page-lead">
+              정상 반환 흐름보다 악의적 추측, QR 탈취, 권한 변조, 중복 요청에서 어떤 데이터가 남아야 하는지를 먼저 설계했습니다.
+            </p>
+          </div>
+
+          <div class="grid-3">
+            <div class="panel">
+              <p class="kicker mono">INVARIANT 01</p>
+              <h3 class="h3">오답 시도 ≤ 5회</h3>
+              <p class="p-sm">
+                비공개 특징 오답 횟수(<span class="mono">ownership_failed_attempts</span>)는 실패 요청과 함께 롤백되지 않고 DB에 커밋되며, 5회 도달 시 정답도 409로 차단합니다.
+              </p>
+            </div>
+            <div class="panel">
+              <p class="kicker mono">INVARIANT 02</p>
+              <h3 class="h3">QR 원문 DB 미저장</h3>
+              <p class="p-sm">
+                DB에는 256-bit 난수(<span class="mono">qr_nonce</span>)만 저장하고 30분 유효·1회 사용·재발급 시 이전 토큰 무효화를 강제합니다.
+              </p>
+            </div>
+            <div class="panel">
+              <p class="kicker mono">INVARIANT 03</p>
+              <h3 class="h3">50 XP 단 1회 지급</h3>
+              <p class="p-sm">
+                최종 완료는 관리자(DB 역할 재조회)만 가능하며 물품 상태 변경과 50 XP 지급(<span class="mono">uk_experience_user_event</span>)을 단일 트랜잭션으로 처리합니다.
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <p class="kicker mono" style="margin-bottom: 1.8mm;">RETURN WORKFLOW STATE MACHINE</p>
+            <div class="state-flow">
+              <div class="state-pill">
+                <strong>PENDING</strong>
+                <span>반환 요청 접수</span>
+              </div>
+              <span style="color: var(--ch); font-weight: 700;">→</span>
+              <div class="state-pill">
+                <strong>OWNER_VERIFIED</strong>
+                <span>비공개 특징 통과</span>
+              </div>
+              <span style="color: var(--ch); font-weight: 700;">→</span>
+              <div class="state-pill active">
+                <strong>APPROVED</strong>
+                <span>HMAC QR 발급 (30분)</span>
+              </div>
+              <span style="color: var(--ch); font-weight: 700;">→</span>
+              <div class="state-pill">
+                <strong>QR_VERIFIED</strong>
+                <span>현장 스캔 1회 검증</span>
+              </div>
+              <span style="color: var(--ch); font-weight: 700;">→</span>
+              <div class="state-pill active">
+                <strong>COMPLETED</strong>
+                <span>ADMIN 확정 · +50 XP</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-accent">
+            <p class="p-sm">
+              <strong>권한 검증 원칙 (DB-First Authorization):</strong>
+              JWT 클레임에 담긴 <span class="mono">role</span>을 그대로 신뢰하지 않고 최종 반환 확정(<span class="mono">/complete</span>) 시점마다 DB에서 사용자 역할을 재조회합니다.
+              ADMIN 토큰을 보유했더라도 DB에서 USER로 변경된 계정은 즉시 <span class="mono">403 Forbidden</span>으로 차단됩니다.
+            </p>
+          </div>
+
+          <div>
+            <p class="kicker mono" style="margin-bottom: 1.8mm;">FAILURE POLICY MATRIX</p>
+            <table class="spec">
+              <thead>
+                <tr>
+                  <th style="width: 26%;">실패 · 예외 상황</th>
+                  <th style="width: 48%;">시스템 동작 및 데이터 보존 규칙</th>
+                  <th style="width: 26%;">HTTP / DB 결과</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="bold">비공개 특징 오답 (1~5회)</td>
+                  <td>오답 횟수 증가를 DB에 영속 커밋, 응답에 정답·해시 미노출</td>
+                  <td class="code-cell">400 / attempts + 1</td>
+                </tr>
+                <tr>
+                  <td class="bold">오답 5회 초과 후 재시도</td>
+                  <td>정답을 입력해도 즉시 차단, 습득자 반려(REJECTED) 후 새 요청만 허용</td>
+                  <td class="code-cell">409 / no change</td>
+                </tr>
+                <tr>
+                  <td class="bold">만료·타 요청·중복 QR 스캔</td>
+                  <td>상수 시간 HMAC 불일치 또는 만료 시 거절, 오류 문구에 QR 원문 미노출</td>
+                  <td class="code-cell">409 / no change</td>
+                </tr>
+                <tr>
+                  <td class="bold">일반 USER의 최종 완료 시도</td>
+                  <td>습득자 본인이라도 DB 역할이 ADMIN이 아니면 차단</td>
+                  <td class="code-cell">403 / no change</td>
+                </tr>
+                <tr>
+                  <td class="bold">이미 완료된 요청 재호출</td>
+                  <td>상태 변경 및 XP 추가 지급 없이 멱등하게 완료 응답 반환</td>
+                  <td class="code-cell">200 / idempotent</td>
+                </tr>
+                <tr>
+                  <td class="bold">진행 중 물품글 수정·삭제</td>
+                  <td>반환 요청이 연결된 물품 변조 차단(반려된 요청만 남은 경우 허용)</td>
+                  <td class="code-cell">409 / protected</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="running-footer mono">
+          <span>CH.01 · LOST QUEST</span>
+          <span class="pg-num">05 / 15</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 06 : CH.01 CONCURRENCY & HMAC QR ==================== -->
+    <section class="page ch-lostquest">
+      <div class="spine"></div>
+      <div class="page-body">
+        <div class="running-header mono">
+          <span><span class="ch-pill">CH.01 · LOST QUEST</span> &nbsp;동시성 제어 · 무저장 HMAC QR</span>
+          <span>ROW LOCK &amp; CRYPTOGRAPHY</span>
+        </div>
+
+        <div class="content">
+          <div class="sec-head">
+            <p class="sec-label mono">CH.01 / CONCURRENCY &amp; CRYPTOGRAPHIC QR</p>
+            <h2 class="page-title">동시성 제어는 Java if문보다 데이터 경계가 중요했습니다.</h2>
+            <p class="page-lead">
+              동시 오답·동시 QR 검증·동시 완료 요청을 DB 행 잠금으로 직렬화하고, DB 유출 시에도 위조할 수 없는 HMAC QR 구조를 설계했습니다.
+            </p>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel-warn">
+              <p class="kicker kicker-warn mono">RISK / READ-MODIFY WITHOUT LOCK</p>
+              <h3 class="h3">동시 요청이 한도와 1회성 검증을 우회할 위험</h3>
+              <p class="p-sm">
+                스레드 A·B가 동시에 <span class="mono">attempts=4</span> 또는 미사용 QR 상태를 읽으면, 두 요청 모두 검증을 통과해 5회 제한을 초과하거나 동일 반환에 50 XP가 2번 적립될 수 있습니다.
+              </p>
+            </div>
+            <div class="panel-accent">
+              <p class="kicker mono">IMPLEMENTED / SERIALIZED ROW LOCK</p>
+              <h3 class="h3">findLocked() 비관적 행 잠금 + 유니크 제약</h3>
+              <p class="p-sm">
+                <span class="mono">ReturnService</span>의 생성·검증·승인·QR 확인·완료 전 경로에서 <span class="mono">findLocked(id)</span>로 대상 행을 잠근 뒤 상태를 재검증하고, XP 테이블에 <span class="mono">uk_experience_user_event</span> 최후 방어선을 두었습니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="code-box"><span class="c-head">backend/src/main/java/com/lostquest/service/ReturnQrTokens.java  (실제 구현 발췌)</span><span class="kw">public class</span> ReturnQrTokens {
+    <span class="kw">private static final</span> String KEY_LABEL = <span class="st">"lostquest:return-qr:v1"</span>;
+    <span class="kw">private final</span> SecretKeySpec key;
+
+    <span class="kw">public</span> ReturnQrTokens(JwtProperties jwtProperties) {
+        <span class="cm">// JWT 서명 키에서 고정 라벨로 QR 전용 HMAC 키 분리 파생 (DB엔 256-bit nonce만 저장)</span>
+        <span class="kw">byte</span>[] root = jwtProperties.secret().getBytes(StandardCharsets.UTF_8);
+        <span class="kw">byte</span>[] derived = hmac(<span class="kw">new</span> SecretKeySpec(root, <span class="st">"HmacSHA256"</span>), KEY_LABEL);
+        <span class="kw">this</span>.key = <span class="kw">new</span> SecretKeySpec(derived, <span class="st">"HmacSHA256"</span>);
+    }
+
+    <span class="kw">public</span> String token(Long returnId, String nonce) {
+        <span class="kw">return</span> BASE64URL.encodeToString(hmac(key, <span class="st">"v1:"</span> + returnId + <span class="st">":"</span> + nonce));
+    }
+
+    <span class="cm">/** 타이밍 공격을 막기 위한 상수 시간 비교 — 다른 반환 ID의 QR은 재사용 불가 */</span>
+    <span class="kw">public boolean</span> matches(Long returnId, String nonce, String presented) {
+        <span class="kw">if</span> (returnId == <span class="kw">null</span> || nonce == <span class="kw">null</span> || presented == <span class="kw">null</span>) <span class="kw">return false</span>;
+        <span class="kw">return</span> MessageDigest.isEqual(
+            token(returnId, nonce).getBytes(StandardCharsets.UTF_8),
+            presented.getBytes(StandardCharsets.UTF_8)
+        );
+    }
+}</div>
+
+          <div>
+            <p class="kicker mono" style="margin-bottom: 1.6mm;">TRADEOFF &amp; ALTERNATIVES</p>
+            <table class="spec">
+              <thead>
+                <tr>
+                  <th style="width: 24%;">설계 선택</th>
+                  <th style="width: 38%;">채택 이유 (장점)</th>
+                  <th style="width: 38%;">감수한 비용 · 주의점</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="bold">비관적 행 잠금<br /><span class="mono" style="font-size: 7.3pt; color: var(--ink-muted);">findLocked()</span></td>
+                  <td>반환 1건의 상태 전이와 실패 횟수 누적을 가장 단순하고 확실하게 직렬화</td>
+                  <td>단일 물품에 극단적 경합 시 lock wait 증가 → 실 MySQL 부하 측정이 후속 과제</td>
+                </tr>
+                <tr>
+                  <td class="bold">무저장 HMAC QR<br /><span class="mono" style="font-size: 7.3pt; color: var(--ink-muted);">vs 원문 저장 / 해시</span></td>
+                  <td>DB 유출 시 위조 불가이면서, 요청자 페이지 새로고침 시 동일 QR을 재계산해 UX 유지</td>
+                  <td>서버 비밀키 교체 시 진행 중 QR 무효화 → 기존 <span class="mono">qr_token</span> 하위 호환 전환 로직 병행</td>
+                </tr>
+                <tr>
+                  <td class="bold">낙관적 락 미채택<br /><span class="mono" style="font-size: 7.3pt; color: var(--ink-muted);">@Version</span></td>
+                  <td>충돌 후 재시도 루프 없이 5회 오답·1회용 QR을 서버 단일 트랜잭션에서 확정</td>
+                  <td>트랜잭션 내 외부 API 호출을 배제해 잠금 보유 시간을 최소화해야 함</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="running-footer mono">
+          <span>CH.01 · LOST QUEST</span>
+          <span class="pg-num">06 / 15</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 07 : CH.01 DATA MODEL & API CONTRACT ==================== -->
+    <section class="page ch-lostquest">
+      <div class="spine"></div>
+      <div class="page-body">
+        <div class="running-header mono">
+          <span><span class="ch-pill">CH.01 · LOST QUEST</span> &nbsp;데이터 모델 · API 실패 계약</span>
+          <span>SCHEMA &amp; ERROR RECOVERY</span>
+        </div>
+
+        <div class="content">
+          <div class="sec-head">
+            <p class="sec-label mono">CH.01 / DATA MODEL &amp; API ERROR CONTRACT</p>
+            <h2 class="page-title">DB 제약과 API 실패 계약을 함께 정의했습니다.</h2>
+            <p class="page-lead">
+              애플리케이션 검증으로 빠른 피드백을 주고, 경쟁 조건을 포함한 최종 무결성은 DB 제약과 일관된 오류 계약으로 보장합니다.
+            </p>
+          </div>
+
+          <div class="grid-3">
+            <div class="panel" style="padding: 3.3mm 3.8mm;">
+              <div class="mono" style="font-size: 8.4pt; font-weight: 700; color: var(--ch);">return_requests</div>
+              <p class="p-sm" style="margin-top: 1mm;">
+                <span class="mono">id PK · found_item_id FK</span><br />
+                <span class="mono">qr_nonce</span> (원문 미저장)<br />
+                <span class="mono">ownership_failed_attempts</span>
+              </p>
+            </div>
+            <div class="panel" style="padding: 3.3mm 3.8mm;">
+              <div class="mono" style="font-size: 8.4pt; font-weight: 700; color: var(--ch);">item_images / items</div>
+              <p class="p-sm" style="margin-top: 1mm;">
+                <span class="mono">UUID.ext</span> 상대 경로만 저장<br />
+                UTC 저장 / KST 표시<br />
+                Soft Delete (<span class="mono">CLOSED</span>)
+              </p>
+            </div>
+            <div class="panel" style="padding: 3.3mm 3.8mm;">
+              <div class="mono" style="font-size: 8.4pt; font-weight: 700; color: var(--ch);">experience_events</div>
+              <p class="p-sm" style="margin-top: 1mm;">
+                <span class="mono">UNIQUE uk_experience_user_event</span><br />
+                반환 완료 재호출 시에도<br />
+                습득자 50 XP 1회만 기록
+              </p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="code-box" style="font-size: 7.1pt;"><span class="c-head">POST /api/returns/{id}/verify-qr  (요청 계약)</span>POST /api/returns/42/verify-qr
+Authorization: Bearer &lt;finder_or_admin_jwt&gt;
+Content-Type: application/json
+
+{
+  <span class="st">"token"</span>: <span class="st">"&lt;HMAC-SHA256 Base64Url&gt;"</span>
+}</div>
+            <div class="code-box" style="font-size: 7.1pt;"><span class="c-head">SUCCESS 200 vs CONFLICT 409  (실패 계약)</span><span class="cm">// 200 OK -&gt; QR_VERIFIED 전이, nonce 즉시 무효화</span>
+{ <span class="st">"id"</span>: 42, <span class="st">"status"</span>: <span class="st">"QR_VERIFIED"</span> }
+
+<span class="cm">// 409 Conflict (만료·재사용·불일치, 원문 미노출)</span>
+{ <span class="st">"code"</span>: <span class="st">"WORKFLOW_CONFLICT"</span>,
+  <span class="st">"message"</span>: <span class="st">"QR 코드가 만료되었거나 유효하지 않습니다."</span> }</div>
+          </div>
+
+          <div>
+            <p class="kicker mono" style="margin-bottom: 1.6mm;">API ERROR CONTRACT &amp; CLIENT RECOVERY</p>
+            <table class="spec">
+              <thead>
+                <tr>
+                  <th style="width: 24%;">HTTP / Error Code</th>
+                  <th style="width: 40%;">발생 조건 (GlobalExceptionHandler)</th>
+                  <th style="width: 36%;">클라이언트 복구 동작</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="code-cell">400 VALIDATION / IMAGE</td>
+                  <td>필드 길이·미래 날짜 위반, 매직넘버 불일치, 손상/잘린 이미지</td>
+                  <td>입력 오류 필드 강조 및 정상 이미지 재선택 유도</td>
+                </tr>
+                <tr>
+                  <td class="code-cell">401 UNAUTHORIZED</td>
+                  <td>JWT 없음 · 만료 · 서명 불일치</td>
+                  <td>세션 초기화 후 로그인 화면 이동</td>
+                </tr>
+                <tr>
+                  <td class="code-cell">403 FORBIDDEN</td>
+                  <td>타인 물품 수정·삭제, 일반 USER의 /complete 호출</td>
+                  <td>권한 부족 안내 및 접근 차단</td>
+                </tr>
+                <tr>
+                  <td class="code-cell">409 WORKFLOW_CONFLICT</td>
+                  <td>오답 5회 초과, 만료·재사용 QR, 진행 중 물품 수정 시도</td>
+                  <td>최신 상태 재조회 · 반려 후 새 반환 요청 안내</td>
+                </tr>
+                <tr>
+                  <td class="code-cell">413 IMAGE_TOO_LARGE</td>
+                  <td>업로드 사진 10MB 초과</td>
+                  <td>파일 용량 안내 후 압축·교체 유도</td>
+                </tr>
+                <tr>
+                  <td class="code-cell">503 EXTERNAL_API</td>
+                  <td>경찰청 API 키 미설정 · 타임아웃 · Lease 쿼터 초과</td>
+                  <td>24h Stale 캐시 또는 IndexedDB 읽기 전용 폴백</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="panel-accent">
+            <p class="p-sm">
+              <strong>OSIV 비활성화 및 Entity 비노출:</strong>
+              모든 조회는 <span class="mono">@Transactional(readOnly = true)</span> 안에서 Entity를 DTO로 변환하며 비밀번호·소유 확인 답변 해시·QR 비밀 정보는 응답 DTO에 포함하지 않습니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="running-footer mono">
+          <span>CH.01 · LOST QUEST</span>
+          <span class="pg-num">07 / 15</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 08 : CH.01 CACHE & IMAGE DEFENSE ==================== -->
+    <section class="page ch-lostquest">
+      <div class="spine"></div>
+      <div class="page-body">
+        <div class="running-header mono">
+          <span><span class="ch-pill">CH.01 · LOST QUEST</span> &nbsp;장애 격리 · 이미지 보안 파이프라인</span>
+          <span>RESILIENCE &amp; DEFENSE</span>
+        </div>
+
+        <div class="content">
+          <div class="sec-head">
+            <p class="sec-label mono">CH.01 / RESILIENCE, CACHE &amp; IMAGE DEFENSE</p>
+            <h2 class="page-title">외부 API 장애 격리와 Image Bomb 방어 파이프라인</h2>
+            <p class="page-lead">
+              느린 경찰청 API에는 Lease 트래픽 제한과 Single-flight Stale 캐시를, 사진 업로드에는 매직넘버·디코드·동시성 제한을 적용했습니다.
+            </p>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <p class="kicker mono">EXTERNAL API GUARD + CACHE</p>
+              <h3 class="h3">PoliceApiTrafficGuard &amp; PoliceListCache</h3>
+              <ul class="bullet">
+                <li><strong>AutoCloseable Lease:</strong> 분당 60회 · 일 5,000회 · 동시 4건 아웃바운드 호출량 통제</li>
+                <li><strong>Single-Flight 병합:</strong> 동일 조회 키의 동시 요청은 <span class="mono">CompletableFuture</span>로 1회만 호출</li>
+                <li><strong>12h TTL + 24h Stale:</strong> 업스트림 오류 시 최대 24시간 이전 결과를 <span class="mono">stale=true</span>로 유지, 1분 쿨다운 적용</li>
+                <li><strong>XXE 차단:</strong> <span class="mono">PoliceXmlParser</span>에서 외부 엔티티 해석 비활성화</li>
+              </ul>
+            </div>
+
+            <div class="panel">
+              <p class="kicker mono">MULTI-LAYER IMAGE SECURITY</p>
+              <h3 class="h3">ImageDecodeValidator &amp; DatabaseImageStorage</h3>
+              <ul class="bullet">
+                <li><strong>1차 시그니처:</strong> Content-Type과 파일 매직넘버 모두 일치해야 허용(SVG·HTML·GIF 차단)</li>
+                <li><strong>2차 헤더 선검증:</strong> 디코드 전 16,384px / 5천만 화소(WebP 4096²) 초과 시 즉시 거부</li>
+                <li><strong>3차 안전 디코드:</strong> ~1MP Subsampling 디코드 + <span class="mono">Semaphore(2, true)</span> 동시 2건 제한 + 경고 리스너로 잘린 JPEG 거부</li>
+                <li><strong>원자 저장 + CSP:</strong> MySQL 트랜잭션 롤백 연동, 응답에 <span class="mono">nosniff</span> · <span class="mono">CSP sandbox</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="code-box"><span class="c-head">backend/src/main/java/com/lostquest/service/PoliceListCache.java &amp; ImageDecodeValidator.java  (핵심 발췌)</span><span class="cm">// [1] PoliceListCache: 동일 키 동시 요청 병합(Single-Flight) + 업스트림 장애 시 24h Stale 폴백</span>
+<span class="kw">if</span> (entry.flight != <span class="kw">null</span>) { flight = entry.flight; }
+<span class="kw">else if</span> (entry.data != <span class="kw">null</span> &amp;&amp; ((!refresh &amp;&amp; now.isBefore(entry.fetchedAt.plus(TTL)))
+        || (cooling &amp;&amp; now.isBefore(entry.fetchedAt.plus(MAX_STALE))))) { <span class="kw">return</span> view(entry, <span class="kw">true</span>); }
+<span class="cm">// catch (RuntimeException ex): ExternalApiException이고 24시간 내 캐시가 있으면 Stale 반환</span>
+
+<span class="cm">// [2] ImageDecodeValidator: 동시 디코드 2건 제한 + Subsampling 1MP 래스터 상한으로 OOM 차단</span>
+DECODES.acquireUninterruptibly();
+<span class="kw">int</span> width = reader.getWidth(0), height = reader.getHeight(0);
+<span class="kw">if</span> (width &lt;= 0 || height &lt;= 0 || width &gt; MAX_SIDE || (<span class="kw">long</span>) width * height &gt; maxPixels)
+    <span class="kw">throw new</span> InvalidImageException(<span class="st">"이미지 해상도가 너무 커요."</span>);
+<span class="kw">int</span> step = (<span class="kw">int</span>) Math.max(1, Math.ceil(Math.sqrt((<span class="kw">double</span>) pixels / TARGET_DECODED_PIXELS)));
+param.setSourceSubsampling(step, step, 0, 0);
+<span class="kw">if</span> (reader.read(0, param) == <span class="kw">null</span> || !warnings.isEmpty()) <span class="kw">throw new</span> InvalidImageException(UNREADABLE);</div>
+
+          <table class="spec">
+            <thead>
+              <tr>
+                <th style="width: 24%;">정책 항목</th>
+                <th style="width: 40%;">구현 설정</th>
+                <th style="width: 36%;">트레이드오프 · 한계</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="bold">LRU 용량 512 / 단일 JVM</td>
+                <td>LinkedHashMap(accessOrder=true) + 범위 무효화</td>
+                <td>단일 인스턴스 전제 → 다중 서버 확장 시 Redis 전환 필요</td>
+              </tr>
+              <tr>
+                <td class="bold">브라우저 이중 폴백</td>
+                <td>서버 장애 시 클라이언트 IndexedDB 최근 목록 유지</td>
+                <td>오프라인 읽기 전용이며 실시간 최신성과의 차이 명시</td>
+              </tr>
+              <tr>
+                <td class="bold">DB 이미지 저장</td>
+                <td><span class="mono">ImageStorage</span> 인터페이스 추상화 뒤 MySQL 저장</td>
+                <td>트랜잭션 일관성 확보 ↔ 대용량 확장 시 S3/R2 교체 예정</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="running-footer mono">
+          <span>CH.01 · LOST QUEST</span>
+          <span class="pg-num">08 / 15</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 09 : CH.01 TEST STRATEGY ==================== -->
+    <section class="page ch-lostquest">
+      <div class="spine"></div>
+      <div class="page-body">
+        <div class="running-header mono">
+          <span><span class="ch-pill">CH.01 · LOST QUEST</span> &nbsp;실제 실행 테스트 · 검증 한계</span>
+          <span>50 TEST FILES / 456 EXECUTIONS</span>
+        </div>
+
+        <div class="content">
+          <div class="sec-head">
+            <p class="sec-label mono">CH.01 / VERIFICATION &amp; TEST STRATEGY</p>
+            <h2 class="page-title">“테스트했다”보다 어떤 실패를 재현했는지 증명합니다.</h2>
+            <p class="page-lead">
+              백엔드 50개 테스트 파일(362개 @Test 메서드 · 파라미터화 전개 포함 456건 실행)로 동시성·보안·외부 API 장애 경계를 검증했습니다.
+            </p>
+          </div>
+
+          <div class="panel-accent">
+            <p class="kicker mono" style="margin-bottom: 1.8mm;">ACTUAL EXECUTED CONCURRENCY SUITE — ReturnConcurrencyTest.java</p>
+            <div class="stat-strip">
+              <div class="stat-item">
+                <div class="stat-num mono">10 → 5 / 5</div>
+                <div class="stat-label">동시 오답 10건</div>
+                <div class="stat-sub">정확히 5건만 판정(400) · 5건 차단(409)</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-num mono">8 → 1 / 7</div>
+                <div class="stat-label">동시 QR 검증 8건</div>
+                <div class="stat-sub">정확히 1건만 성공(200) · 7건 거절(409)</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-num mono">6 → 50 XP × 1</div>
+                <div class="stat-label">동시 완료 호출 6건</div>
+                <div class="stat-sub">모두 멱등 200 응답 · XP 원장 1건만 기록</div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <p class="kicker mono" style="margin-bottom: 1.6mm;">VERIFIED TEST MATRIX (실제 저장소 테스트 클래스 기준)</p>
+            <table class="spec">
+              <thead>
+                <tr>
+                  <th style="width: 28%;">테스트 클래스</th>
+                  <th style="width: 40%;">재현한 실패 · 경합 시나리오</th>
+                  <th style="width: 32%;">검증된 기대 결과</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="code-cell">ReturnConcurrencyTest</td>
+                  <td><span class="mono">ExecutorService</span> + <span class="mono">CountDownLatch</span> 동시 오답 10건 · QR 8건 · 완료 6건</td>
+                  <td>행 잠금으로 한도·1회성·XP 멱등성 100% 보장</td>
+                </tr>
+                <tr>
+                  <td class="code-cell">ReturnSecurityTest</td>
+                  <td>ADMIN 토큰 보유 중 DB 역할을 USER로 강등, 타 요청 QR 재사용, 만료 QR, 레거시 QR 호환</td>
+                  <td>DB 역할 기준 403, 만료/불일치 409, 원문 미노출</td>
+                </tr>
+                <tr>
+                  <td class="code-cell">HiddenMatchNotificationRaceTest</td>
+                  <td>관리자 물품 숨김 처리와 비동기 매칭 알림 Writer 동시 실행 경합</td>
+                  <td>DB 잠금으로 숨김 글에 오래된 알림 재삽입 차단</td>
+                </tr>
+                <tr>
+                  <td class="code-cell">PoliceListCacheTest / GuardTest</td>
+                  <td>가상 Clock 기반 동일 키 동시 요청, 12h TTL 만료, 업스트림 장애 시 24h Stale, 쿼터 초과</td>
+                  <td>Single-flight 1회 호출 병합 · Stale 폴백 · 503 격리</td>
+                </tr>
+                <tr>
+                  <td class="code-cell">PoliceXmlParserTest</td>
+                  <td>외부 XML 엔티티 주입(XXE) 공격 페이로드 전달</td>
+                  <td>파서 단계에서 외부 엔티티 해석 즉시 차단</td>
+                </tr>
+                <tr>
+                  <td class="code-cell">ImageDecodeValidatorTest</td>
+                  <td>위장 Content-Type, 잘린 JPEG, 손상 WebP, 16,384px 초과 해상도 업로드</td>
+                  <td>400 INVALID_IMAGE 거부 · 롤백 시 DB 미잔존</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <p class="kicker mono">TEST ENVIRONMENT &amp; TOOLING</p>
+              <h3 class="h3">비-@Transactional 커밋 검증 + 선택적 MySQL IT</h3>
+              <p class="p-sm">
+                <span class="mono">ReturnConcurrencyTest</span>는 롤백되는 테스트 대신 실제 커밋을 수행해 실패 횟수가 서버 재시작 후에도 DB에 남는지 검증합니다.
+                기본은 H2(<span class="mono">LOCK_TIMEOUT=30000</span>)이며 환경변수 <span class="mono">LOSTQUEST_RETURN_CONCURRENCY_DB_URL</span>과 <span class="mono">MySqlIntegrationIT</span>로 실 MySQL 검증을 분리 실행합니다.
+              </p>
+            </div>
+            <div class="panel-warn">
+              <p class="kicker kicker-warn mono">LIMITATION &amp; NEXT VALIDATION</p>
+              <h3 class="h3">아직 측정하지 않은 영역을 정직하게 구분합니다</h3>
+              <p class="p-sm">
+                위 456건은 기능·보안·멀티스레드 정합성 자동화 테스트 결과이며, 대규모 가상 사용자(k6) 환경의 운영 p95·lock wait 부하 벤치마크는 아직 수행하지 않았습니다.
+                실 MySQL 컨테이너 기반 부하 측정이 다음 검증 과제입니다.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="running-footer mono">
+          <span>CH.01 · LOST QUEST</span>
+          <span class="pg-num">09 / 15</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 10 : CH.02 CODINGEDU OVERVIEW & SECURITY ==================== -->
+    <section class="page ch-codingedu">
+      <div class="spine"></div>
+      <div class="page-body">
+        <div class="running-header mono">
+          <span><span class="ch-pill">CH.02 · CODINGEDU</span> &nbsp;Spring Security 6 · CSRF 선로드</span>
+          <span>JAVA 21 · SPRING BOOT 4.1.1 · TIDB</span>
+        </div>
+
+        <div class="content">
+          <div class="sec-head">
+            <p class="sec-label mono">CHAPTER 02 / CASE STUDY</p>
+            <h2 class="page-title">CodingEdu | Spring Boot 4 기반 풀스택 학습 플랫폼</h2>
+            <p class="page-lead">
+              강의 시청·진도·노트·제한시간 퀴즈·루틴 챌린지·커뮤니티·관리자·Gemini AI 학습 코치를 16개 테이블로 통합한 LMS입니다.
+            </p>
+          </div>
+
+          <div class="shot-frame">
+            <img src="../public/assets/projects/codingedu/home.png" alt="CodingEdu 실제 메인 화면" style="height: 62mm;" />
+            <div class="shot-cap">
+              CodingEdu 실제 서비스 화면 — 11개 언어 코스·312개 레슨·퀴즈·루틴 챌린지·AI 도우미
+              (<a href="https://yseho031018.github.io/CodingEdu/demo/">라이브 체험 데모 열기 ↗</a>)
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <p class="kicker mono">THE PROBLEM</p>
+              <h3 class="h3">Spring Security 6 지연 CSRF 로드와 첫 AJAX 403 오류</h3>
+              <p class="p-sm">
+                SSR(Thymeleaf)과 AJAX(레슨 완료·좋아요·AI 질문)가 공존하는 구조에서, Spring Security 6부터 CSRF 토큰이 지연 로드되도록 바뀌며 첫 진입 직후 쓰기 요청이 <span class="mono">403</span>으로 실패하는 문제가 발생했습니다.
+              </p>
+            </div>
+            <div class="panel-accent">
+              <p class="kicker mono">MY OWNERSHIP &amp; DECISION</p>
+              <h3 class="h3">CSRF 쿠키 선로드 필터 + RBAC · 16테이블 설계 리드</h3>
+              <p class="p-sm">
+                <span class="mono">BasicAuthenticationFilter</span> 직후 <span class="mono">OncePerRequestFilter</span>에서 <span class="mono">CsrfToken.getToken()</span>을 강제 평가해 쿠키 발급을 보장했고, <span class="mono">/admin/**</span> 관리자 분리·BCrypt·30일 Remember-Me를 구축했습니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="code-box"><span class="c-head">src/main/java/com/codingedu/config/SecurityConfig.java  (실제 구현 발췌)</span>CookieCsrfTokenRepository csrfRepo = CookieCsrfTokenRepository.withHttpOnlyFalse();
+CsrfTokenRequestAttributeHandler requestHandler = <span class="kw">new</span> CsrfTokenRequestAttributeHandler();
+requestHandler.setCsrfRequestAttributeName(<span class="st">"_csrf"</span>);
+
+http.csrf(csrf -&gt; csrf.csrfTokenRepository(csrfRepo).csrfTokenRequestHandler(requestHandler))
+    <span class="cm">// Spring Security 6 지연 로드 문제 해결: 모든 요청에서 CSRF 토큰을 즉시 평가해 쿠키 기록</span>
+    .addFilterAfter(<span class="kw">new</span> OncePerRequestFilter() {
+        <span class="kw">protected void</span> doFilterInternal(HttpServletRequest req, HttpServletResponse res, FilterChain chain)
+                <span class="kw">throws</span> ServletException, IOException {
+            CsrfToken token = (CsrfToken) req.getAttribute(CsrfToken.class.getName());
+            <span class="kw">if</span> (token != <span class="kw">null</span>) token.getToken();
+            chain.doFilter(req, res);
+        }
+    }, BasicAuthenticationFilter.class)
+    .authorizeHttpRequests(auth -&gt; auth.requestMatchers(<span class="st">"/admin/**"</span>).hasRole(<span class="st">"ADMIN"</span>) ...);</div>
+
+          <div class="grid-3">
+            <div class="panel" style="padding: 3.1mm 3.8mm;">
+              <div class="kicker-muted mono" style="font-size: 7.2pt; font-weight: 700;">TEAM &amp; COMMITS</div>
+              <div style="font-size: 11pt; font-weight: 800; margin-top: 0.9mm;">팀 프로젝트 · 103+ 커밋</div>
+              <div class="p-sm">백엔드·보안·모바일 UX 리드</div>
+            </div>
+            <div class="panel" style="padding: 3.1mm 3.8mm;">
+              <div class="kicker-muted mono" style="font-size: 7.2pt; font-weight: 700;">PERIOD &amp; STACK</div>
+              <div style="font-size: 11pt; font-weight: 800; margin-top: 0.9mm;">2026.03 — 2026.10</div>
+              <div class="p-sm">Java 21 · Spring Boot 4.1.1 · TiDB</div>
+            </div>
+            <div class="panel" style="padding: 3.1mm 3.8mm;">
+              <div class="kicker-muted mono" style="font-size: 7.2pt; font-weight: 700;">REPO &amp; DEMO</div>
+              <div style="font-size: 8.6pt; font-weight: 700; margin-top: 1.1mm;">
+                <a href="https://github.com/yseho031018/CodingEdu">GitHub ↗</a> ·
+                <a href="https://yseho031018.github.io/CodingEdu/demo/">Live Demo ↗</a>
+              </div>
+              <div class="p-sm">14개 컨트롤러 · 16개 엔티티</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="running-footer mono">
+          <span>CH.02 · CODINGEDU</span>
+          <span class="pg-num">10 / 15</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 11 : CH.02 SCHEMA, BOOT 4 & AI ==================== -->
+    <section class="page ch-codingedu">
+      <div class="spine"></div>
+      <div class="page-body">
+        <div class="running-header mono">
+          <span><span class="ch-pill">CH.02 · CODINGEDU</span> &nbsp;16테이블 무결성 · Boot 4.1 · AI 폴백</span>
+          <span>MIGRATION &amp; RESILIENCE</span>
+        </div>
+
+        <div class="content">
+          <div class="sec-head">
+            <p class="sec-label mono">CH.02 / SCHEMA INTEGRITY, BOOT 4.1 &amp; AI FALLBACK</p>
+            <h2 class="page-title">16개 테이블 무결성, Boot 4 마이그레이션, AI 장애 격리</h2>
+            <p class="page-lead">
+              중복 완료·중복 참여를 DB 복합 UNIQUE 제약으로 차단하고, Spring Boot 4.1.1 업그레이드와 멀티모델 AI 폴백으로 운영 안정성을 높였습니다.
+            </p>
+          </div>
+
+          <div>
+            <p class="kicker mono" style="margin-bottom: 1.6mm;">KEY DATABASE CONSTRAINTS (docs/DATABASE.md · 16 TABLES)</p>
+            <table class="spec">
+              <thead>
+                <tr>
+                  <th style="width: 26%;">테이블</th>
+                  <th style="width: 34%;">핵심 DB 제약</th>
+                  <th style="width: 40%;">보장하는 도메인 규칙</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="code-cell">learning_progress</td>
+                  <td class="mono" style="font-size: 7.7pt;">UNIQUE(user_id, lang, lesson_idx)</td>
+                  <td>동일 레슨 중복 완료 방지 · 정확한 언어별 진도율 산출</td>
+                </tr>
+                <tr>
+                  <td class="code-cell">lesson_notes</td>
+                  <td class="mono" style="font-size: 7.7pt;">UNIQUE(user_id, lang, lesson_idx)</td>
+                  <td>1인 1레슨 1노트 보장 · 덮어쓰기 일관성 유지</td>
+                </tr>
+                <tr>
+                  <td class="code-cell">challenge_participations</td>
+                  <td class="mono" style="font-size: 7.7pt;">UNIQUE(user_id, challenge_id)</td>
+                  <td>같은 챌린지 중복 참여 차단 · GitHub 제출 URL 관리</td>
+                </tr>
+                <tr>
+                  <td class="code-cell">quiz_result_details</td>
+                  <td class="mono" style="font-size: 7.7pt;">FK(result_id, question_id) · NULL 허용</td>
+                  <td>문항 단위 선택지·미응답·정오답 추적 → AI 오답 코치 원천</td>
+                </tr>
+                <tr>
+                  <td class="code-cell">prod 프로필 스키마</td>
+                  <td class="mono" style="font-size: 7.7pt;">ddl-auto=validate (MySQL / TiDB)</td>
+                  <td>운영 배포 전 엔티티와 실 DB 스키마 불일치 자동 검출</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <p class="kicker mono">MAJOR MIGRATION · CI/CD</p>
+              <h3 class="h3">Spring Boot 3.4 → 4.1.1 직접 마이그레이션</h3>
+              <p class="p-sm">
+                Dependabot 주간 업데이트 과정에서 Spring Boot 4로 전환되자 기존 <span class="mono">starter-test</span>만으로 <span class="mono">@WebMvcTest</span>와 Security 테스트가 깨지고 Jackson 패키지가 <span class="mono">tools.jackson</span>으로 변경되었습니다.
+              </p>
+              <ul class="bullet">
+                <li><span class="mono">spring-boot-starter-webmvc-test</span> 및 <span class="mono">security-test</span> 분리 모듈 도입</li>
+                <li>Jackson 3 API 전환 및 Surefire Byte Buddy 설정 보강으로 GitHub Actions CI 녹색 유지</li>
+              </ul>
+            </div>
+
+            <div class="panel">
+              <p class="kicker mono">RESILIENT EXTERNAL AI</p>
+              <h3 class="h3">GeminiAiService 멀티모델 폴백 클라이언트</h3>
+              <p class="p-sm">
+                단일 LLM 모델의 레이트 리밋이나 지연이 학습·퀴즈 화면을 멈추지 않도록 Java 표준 <span class="mono">HttpClient</span>로 경량 클라이언트를 작성했습니다.
+              </p>
+              <ul class="bullet">
+                <li>연결 <strong>5초</strong> · 요청 <strong>12초</strong> 명시적 타임아웃 적용</li>
+                <li>설정된 모델 리스트 순차 폴백, 전체 실패·미설정 시 <span class="mono">Optional.empty()</span>로 본 서비스 무중단 유지</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="code-box"><span class="c-head">src/main/java/com/codingedu/service/GeminiAiService.java  (멀티모델 순차 폴백)</span><span class="kw">public</span> Optional&lt;String&gt; generateText(String systemInstruction, String userPrompt) {
+    <span class="kw">if</span> (!isConfigured() || userPrompt == <span class="kw">null</span> || userPrompt.isBlank()) <span class="kw">return</span> Optional.empty();
+    String requestBody = buildRequestBody(systemInstruction, userPrompt);
+    <span class="cm">// 우선순위 모델 순차 시도 (Connect 5s / Read 12s) — 한도 초과·장애 시 다음 모델 자동 폴백</span>
+    <span class="kw">for</span> (String model : models) {
+        Optional&lt;String&gt; generated = generateTextWithModel(model, requestBody);
+        <span class="kw">if</span> (generated.isPresent()) <span class="kw">return</span> generated;
+    }
+    <span class="kw">return</span> Optional.empty();
+}</div>
+
+          <div class="panel-accent">
+            <p class="p-sm">
+              <strong>보안 및 검증 범위:</strong>
+              운영 배포 전 기본 시드 관리자 계정과 <span class="mono">remember-me</span> 키를 환경변수·비밀 저장소로 교체하도록 README와 보안 점검 항목에 명시했으며,
+              <span class="mono">SecurityConfigIntegrationTest</span> 등 5개 테스트 파일(16개 @Test)로 인증·권한 회귀를 검증합니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="running-footer mono">
+          <span>CH.02 · CODINGEDU</span>
+          <span class="pg-num">11 / 15</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 12 : CH.03 MY MUSIC (SOLO) ==================== -->
+    <section class="page ch-mymusic">
+      <div class="spine"></div>
+      <div class="page-body">
+        <div class="running-header mono">
+          <span><span class="ch-pill">CH.03 · MY MUSIC</span> &nbsp;100% 단독 · 무DB 스트리밍 &amp; 원격 데몬</span>
+          <span>JAVA 25 · BOOT 4.1 · ANDROID · ELECTRON</span>
+        </div>
+
+        <div class="content">
+          <div class="sec-head">
+            <p class="sec-label mono">CHAPTER 03 / SOLO PROJECT (100%)</p>
+            <h2 class="page-title">My Music | 무DB 음원 스트리밍 서버 &amp; 원격 제어 데몬</h2>
+            <p class="page-lead">
+              개인 PC를 홈 음원 서버로 운영하기 위해 Java 25/Spring Boot 4.1 서버, 8088 원격 제어 데몬, Android 앱, Windows 데스크톱 인스톨러까지 단독 설계·연결했습니다.
+            </p>
+          </div>
+
+          <div class="arch-band">
+            <div class="kicker mono" style="color: #fcd34d; margin-bottom: 0.8mm;">MULTI-PLATFORM ARCHITECTURE (100% SOLO OWNERSHIP)</div>
+            <div class="b-flow">
+              <div class="b-node">
+                <strong class="mono">ANDROID · ELECTRON</strong>
+                <span>Multi-IP Failover · SQLite · NSIS</span>
+              </div>
+              <span class="b-arrow" style="color: #fcd34d;">→</span>
+              <div class="b-node focus" style="flex: 1.32;">
+                <strong class="mono">DAEMON :8088 / API :8080</strong>
+                <span>Remote Start/Stop · Audio Stream</span>
+              </div>
+              <span class="b-arrow" style="color: #fcd34d;">→</span>
+              <div class="b-node">
+                <strong class="mono">FILESYSTEM SSOT</strong>
+                <span>music/*.mp3 · .cache/metadata.json</span>
+              </div>
+            </div>
+            <p class="b-note">
+              외출 중 스마트폰에서 8088 제어 데몬으로 PC 음악 서버를 원격 Start/Stop 하고, Wi-Fi/외부망 변경 시 Android 앱이 멀티 IP로 자동 전환합니다.
+            </p>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <p class="kicker mono">ZERO-DB HASH ID &amp; 4-TIER COVER CACHE</p>
+              <h3 class="h3">MusicService.java — 영구 고정 ID와 4단계 커버 폴백</h3>
+              <ul class="bullet">
+                <li><strong>영구 해시 ID:</strong> <span class="mono">filename.hashCode() &amp; 0x7fffffff</span>로 곡 순서가 바뀌어도 Android SQLite 오프라인 매핑 유지</li>
+                <li><strong>4단계 커버 파이프라인:</strong> ID3v2 임베디드 → 로컬 동반 이미지 → <span class="mono">.cache/covers/{id}.jpg</span> → 온라인 자동 다운로드·캐싱</li>
+                <li><strong>캐시·업로드 안전:</strong> 커버 응답 <span class="mono">max-age=86400</span>, 업로드 파일명 경로 조작 차단(<span class="mono">new File(name).getName()</span>), 100MB 초과 시 HTTP 413 명시 처리</li>
+              </ul>
+            </div>
+
+            <div class="panel">
+              <p class="kicker mono">SYSTEM PROGRAMMING &amp; LIFECYCLE</p>
+              <h3 class="h3">tools/ServerManager.java — 듀얼 모드 데몬</h3>
+              <ul class="bullet">
+                <li><strong>GUI / Headless 단일 바이너리:</strong> 그래픽 환경·<span class="mono">--headless</span> 인자에 따라 Windows 트레이 GUI와 Linux/로그온 자동실행 데몬 분기</li>
+                <li><strong>8088 원격 제어 HTTP:</strong> Java 표준 <span class="mono">HttpServer</span>로 모바일 앱에서 서버 프로세스 원격 제어</li>
+                <li><strong>좀비 프로세스 방지:</strong> JVM <span class="mono">ShutdownHook</span>으로 종료·kill 시 하위 Spring Boot 프로세스 일괄 정리</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="code-box"><span class="c-head">tools/ServerManager.java &amp; MusicService.java  (실제 구현 발췌)</span><span class="cm">// [1] ServerManager: GUI/Headless 분기 + 8088 원격 제어 + ShutdownHook 하위 프로세스 정리</span>
+<span class="kw">boolean</span> headlessMode = GraphicsEnvironment.isHeadless() || hasFlag(args, <span class="st">"--headless"</span>, <span class="st">"--daemon"</span>);
+startControlServer(); <span class="cm">// Port 8088: 스마트폰 앱 원격 Start / Stop 수신</span>
+Runtime.getRuntime().addShutdownHook(<span class="kw">new</span> Thread(<span class="kw">this</span>::cleanupOnExit));
+
+<span class="cm">// [2] MusicService: 파일명 기반 고정 양수 ID (곡 추가·삭제에도 오프라인 매핑 유지)</span>
+<span class="kw">public int</span> generateId(Path path) { <span class="kw">return</span> path.getFileName().toString().hashCode() &amp; 0x7fffffff; }</div>
+
+          <div class="panel-accent">
+            <p class="p-sm">
+              <strong>클라이언트 확장 &amp; 범위:</strong>
+              동일 REST API(<span class="mono">/api/songs, /stream, /cover, /upload, /refresh</span>) 위에서 Android(33⅓ RPM 턴테이블·PCM 파동·영어 CMU/일본어 Kuromoji 한글 발음 싱크 가사)와
+              Electron 35 Windows 앱(NSIS <span class="mono">MyMusicSetup</span> 빌드)을 연동했습니다.
+              <a href="https://github.com/yseho031018/MyMusic">github.com/yseho031018/MyMusic ↗</a>
+            </p>
+          </div>
+        </div>
+
+        <div class="running-footer mono">
+          <span>CH.03 · MY MUSIC</span>
+          <span class="pg-num">12 / 15</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 13 : CH.04 QUALITY GATES & EVIDENCE INDEX ==================== -->
+    <section class="page ch-archive">
+      <div class="spine"></div>
+      <div class="page-body">
+        <div class="running-header mono">
+          <span><span class="ch-pill">CH.04 · EVIDENCE</span> &nbsp;검증 계층 · 클릭 가능한 GitHub 증거 목록</span>
+          <span>VERIFIABLE CODE INDEX</span>
+        </div>
+
+        <div class="content">
+          <div class="sec-head">
+            <p class="sec-label mono">CHAPTER 04 / QUALITY GATES &amp; EVIDENCE INDEX</p>
+            <h2 class="page-title">면접에서 바로 열어볼 수 있는 검증 체계와 코드 증거</h2>
+            <p class="page-lead">
+              모든 기술 주장을 실제 열람 가능한 GitHub 소스 코드·테스트·문서 링크로 연결하고 프로젝트 컬러로 구분했습니다.
+            </p>
+          </div>
+
+          <div>
+            <p class="kicker mono" style="margin-bottom: 1.6mm;">QUALITY GATES</p>
+            <table class="spec">
+              <thead>
+                <tr>
+                  <th style="width: 18%;">검증 계층</th>
+                  <th style="width: 48%;">검증 대상</th>
+                  <th style="width: 34%;">도구 · 산출물</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="bold">Unit / Domain</td>
+                  <td>매칭 규칙, HMAC QR 상수 시간 비교, 이미지 디코드, 캐시 TTL/쿨다운</td>
+                  <td class="mono" style="font-size: 7.6pt;">JUnit 5 · Clock · MockPoliceServer</td>
+                </tr>
+                <tr>
+                  <td class="bold">Concurrency</td>
+                  <td>동시 오답 10건, 동시 QR 8건, 동시 완료 6건, 숨김 글·알림 경합</td>
+                  <td class="mono" style="font-size: 7.6pt;">ExecutorService · CountDownLatch</td>
+                </tr>
+                <tr>
+                  <td class="bold">Security / API</td>
+                  <td>DB 역할 재조회 403, XXE 차단, CSRF 선로드, 오류 계약(400/409/413)</td>
+                  <td class="mono" style="font-size: 7.6pt;">MockMvc · Spring Security Test</td>
+                </tr>
+                <tr>
+                  <td class="bold">Integration / CI</td>
+                  <td>H2 계약 테스트 + 선택적 실 MySQL IT, Boot 4.1 자동 빌드·의존성 점검</td>
+                  <td class="mono" style="font-size: 7.6pt;">MySqlIntegrationIT · GitHub Actions</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div>
+            <p class="kicker mono" style="margin-bottom: 1.6mm;">CLICKABLE EVIDENCE INDEX (클릭 시 GitHub 원본 이동)</p>
+            <table class="spec">
+              <thead>
+                <tr>
+                  <th style="width: 19%;">프로젝트</th>
+                  <th style="width: 22%;">증거 유형</th>
+                  <th style="width: 59%;">확인 가능한 실제 파일 링크 및 내용</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="bold"><span class="swatch-dot" style="background: var(--teal);"></span>LOST QUEST</td>
+                  <td>무저장 HMAC QR</td>
+                  <td>
+                    <a class="link-row" href="https://github.com/yseho031018/LOST_QUEST/blob/main/backend/src/main/java/com/lostquest/service/ReturnQrTokens.java">ReturnQrTokens.java ↗</a>
+                    — 키 분리 파생 + 256-bit Nonce + 상수 시간 비교
+                  </td>
+                </tr>
+                <tr>
+                  <td class="bold"><span class="swatch-dot" style="background: var(--teal);"></span>LOST QUEST</td>
+                  <td>동시성 멀티스레드 검증</td>
+                  <td>
+                    <a class="link-row" href="https://github.com/yseho031018/LOST_QUEST/blob/main/backend/src/test/java/com/lostquest/controller/ReturnConcurrencyTest.java">ReturnConcurrencyTest.java ↗</a>
+                    — 동시 10/8/6 스레드 경합 실증 테스트
+                  </td>
+                </tr>
+                <tr>
+                  <td class="bold"><span class="swatch-dot" style="background: var(--teal);"></span>LOST QUEST</td>
+                  <td>Single-Flight · Stale 캐시</td>
+                  <td>
+                    <a class="link-row" href="https://github.com/yseho031018/LOST_QUEST/blob/main/backend/src/main/java/com/lostquest/service/PoliceListCache.java">PoliceListCache.java ↗</a>
+                    &amp;
+                    <a class="link-row" href="https://github.com/yseho031018/LOST_QUEST/blob/main/backend/src/main/java/com/lostquest/client/PoliceApiTrafficGuard.java">PoliceApiTrafficGuard.java ↗</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="bold"><span class="swatch-dot" style="background: var(--teal);"></span>LOST QUEST</td>
+                  <td>Image Bomb 디코드 방어</td>
+                  <td>
+                    <a class="link-row" href="https://github.com/yseho031018/LOST_QUEST/blob/main/backend/src/main/java/com/lostquest/service/ImageDecodeValidator.java">ImageDecodeValidator.java ↗</a>
+                    — 해상도 선검증 + 1MP Subsampling + Semaphore(2)
+                  </td>
+                </tr>
+                <tr>
+                  <td class="bold"><span class="swatch-dot" style="background: var(--indigo);"></span>CodingEdu</td>
+                  <td>CSRF 선로드 · RBAC</td>
+                  <td>
+                    <a class="link-row" href="https://github.com/yseho031018/CodingEdu/blob/main/src/main/java/com/codingedu/config/SecurityConfig.java">SecurityConfig.java ↗</a>
+                    &amp;
+                    <a class="link-row" href="https://github.com/yseho031018/CodingEdu/blob/main/src/test/java/com/codingedu/config/SecurityConfigIntegrationTest.java">SecurityConfigIntegrationTest.java ↗</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="bold"><span class="swatch-dot" style="background: var(--indigo);"></span>CodingEdu</td>
+                  <td>16테이블 ERD · AI 폴백</td>
+                  <td>
+                    <a class="link-row" href="https://github.com/yseho031018/CodingEdu/blob/main/docs/DATABASE.md">docs/DATABASE.md ↗</a>
+                    &amp;
+                    <a class="link-row" href="https://github.com/yseho031018/CodingEdu/blob/main/src/main/java/com/codingedu/service/GeminiAiService.java">GeminiAiService.java ↗</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="bold"><span class="swatch-dot" style="background: var(--copper);"></span>My Music</td>
+                  <td>스트리밍 · 4단계 캐시</td>
+                  <td>
+                    <a class="link-row" href="https://github.com/yseho031018/MyMusic/blob/main/src/main/java/com/mymusic/music_server/service/MusicService.java">MusicService.java ↗</a>
+                    — 해시 ID + 4단계 커버 파이프라인
+                  </td>
+                </tr>
+                <tr>
+                  <td class="bold"><span class="swatch-dot" style="background: var(--copper);"></span>My Music</td>
+                  <td>8088 원격 제어 데몬</td>
+                  <td>
+                    <a class="link-row" href="https://github.com/yseho031018/MyMusic/blob/main/tools/ServerManager.java">tools/ServerManager.java ↗</a>
+                    — GUI/Headless 분기 + ShutdownHook
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel-accent">
+              <p class="kicker mono">빠른 검토 경로 (채용 담당자)</p>
+              <p class="p-sm">
+                <strong>02–03P</strong>에서 직무 적합성·기여 경계를 30초 만에 확인하고, <strong>04·10·12P</strong>에서 세 작품의 핵심 구조와 결과물을 파악할 수 있습니다.
+              </p>
+            </div>
+            <div class="panel">
+              <p class="kicker mono">심층 검증 경로 (기술 면접관)</p>
+              <p class="p-sm">
+                <strong>05–09P</strong>에서 행 잠금·HMAC QR·Single-flight 캐시·동시성 테스트를, <strong>11·14P</strong>에서 마이그레이션과 트레이드오프를 점검할 수 있습니다.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="running-footer mono">
+          <span>CH.04 · EVIDENCE &amp; QUALITY GATES</span>
+          <span class="pg-num">13 / 15</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 14 : CH.04 DECISIONS & TRADEOFFS ==================== -->
+    <section class="page ch-archive">
+      <div class="spine"></div>
+      <div class="page-body">
+        <div class="running-header mono">
+          <span><span class="ch-pill">CH.04 · DECISIONS</span> &nbsp;설계 판단 · 트레이드오프 · 담당 정리</span>
+          <span>ENGINEERING LOG</span>
+        </div>
+
+        <div class="content">
+          <div class="sec-head">
+            <p class="sec-label mono">CH.04 / ENGINEERING DECISIONS &amp; TRADE-OFFS</p>
+            <h2 class="page-title">결정의 근거와 아직 남은 제약까지 기록합니다.</h2>
+            <p class="page-lead">
+              설계 선택이 가져온 이점뿐 아니라 확장 시 마주할 병목과 다음 검증 계획을 함께 정리했습니다.
+            </p>
+          </div>
+
+          <div>
+            <p class="kicker mono" style="margin-bottom: 1.6mm;">DECISION &amp; TRADE-OFF MATRIX</p>
+            <table class="spec">
+              <thead>
+                <tr>
+                  <th style="width: 24%;">기술 의사결정</th>
+                  <th style="width: 36%;">선택 이유</th>
+                  <th style="width: 40%;">남은 제약 · 다음 검증 계획</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="bold"><span class="swatch-dot" style="background: var(--teal);"></span>반환 비관적 행 잠금</td>
+                  <td>오답 5회·1회용 QR·50 XP 정합성이 처리량보다 최우선</td>
+                  <td>고경합 환경의 lock wait·TPS 미측정 → 실 MySQL 부하 테스트 예정</td>
+                </tr>
+                <tr>
+                  <td class="bold"><span class="swatch-dot" style="background: var(--teal);"></span>단일 JVM Single-flight</td>
+                  <td>외부 인프라 없이 경찰청 7~9초 지연·쿼터 초과 즉시 방어</td>
+                  <td>멀티 인스턴스 확장 시 캐시 불일치 → Redis 분산 캐시 전환 필요</td>
+                </tr>
+                <tr>
+                  <td class="bold"><span class="swatch-dot" style="background: var(--teal);"></span>MySQL 이미지 원자 저장</td>
+                  <td>물품 등록 롤백 시 고아 파일 제거 및 팀 환경 이전 단순화</td>
+                  <td>대용량 트래픽 시 DB I/O 증가 → <span class="mono">ImageStorage</span> 뒤 S3/R2 교체 준비</td>
+                </tr>
+                <tr>
+                  <td class="bold"><span class="swatch-dot" style="background: var(--teal);"></span>Cloudflare 3-터널 패키징</td>
+                  <td>유료 서버 없이 모바일 카메라·위치 필수 조건인 HTTPS 확보</td>
+                  <td>임시 터널 주소 변동 → 고정 도메인 + Docker Compose 단일 실행 통합 예정</td>
+                </tr>
+                <tr>
+                  <td class="bold"><span class="swatch-dot" style="background: var(--indigo);"></span>Security 6 CSRF 선로드</td>
+                  <td>첫 AJAX 요청 403 이탈 제거 및 SSR·AJAX 일관 보안 유지</td>
+                  <td>모든 GET 요청 토큰 평가 비용 → 보안 통합 테스트로 회귀 상시 점검</td>
+                </tr>
+                <tr>
+                  <td class="bold"><span class="swatch-dot" style="background: var(--copper);"></span>무DB 파일시스템 SSOT</td>
+                  <td>홈서버에서 MP3 폴더만으로 즉시 운영 + 8088 원격 제어</td>
+                  <td>파일명 변경 시 ID 변동·단일 LAN 전제 → 다중 사용자 시 DB/인증 도입</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="grid-3">
+            <div class="panel" style="border-top: 2.5px solid var(--teal);">
+              <p class="kicker mono" style="color: var(--teal);">OWNERSHIP · LOST QUEST</p>
+              <ul class="bullet">
+                <li>반환 상태 머신 · 행 잠금 · HMAC QR</li>
+                <li>경찰청 Lease 가드 · Single-flight 캐시</li>
+                <li>이미지 매직넘버·디코드 검증</li>
+                <li>50개 백엔드 테스트 · 실기기 패키징</li>
+              </ul>
+            </div>
+            <div class="panel" style="border-top: 2.5px solid var(--indigo);">
+              <p class="kicker mono" style="color: var(--indigo);">OWNERSHIP · CODINGEDU</p>
+              <ul class="bullet">
+                <li>Spring Security 6 CSRF 선로드 · RBAC</li>
+                <li>16개 테이블 정규화 · 복합 UNIQUE</li>
+                <li>Spring Boot 3.4 → 4.1.1 업그레이드</li>
+                <li>Gemini 멀티모델 폴백 · 모바일 UX</li>
+              </ul>
+            </div>
+            <div class="panel" style="border-top: 2.5px solid var(--copper);">
+              <p class="kicker mono" style="color: var(--copper);">OWNERSHIP · MY MUSIC</p>
+              <ul class="bullet">
+                <li>100% 단독 설계 · 개발</li>
+                <li>해시 ID · 4단계 커버 캐시 서버</li>
+                <li>GUI/Headless 8088 원격 제어 데몬</li>
+                <li>Android 앱 · Electron NSIS 인스톨러</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="panel-dark" style="border-left: 3.5px solid #3b82f6;">
+            <p class="kicker mono" style="color: #93c5fd;">ENGINEERING PRINCIPLE</p>
+            <div style="font-size: 13.5pt; font-weight: 800; line-height: 1.42; color: #ffffff; margin-top: 1.2mm;">
+              정상 경로를 확인하는 데서 멈추지 않고,<br />
+              실패 경계를 정의하고 자동화 테스트로 재현합니다.
+            </div>
+          </div>
+        </div>
+
+        <div class="running-footer mono">
+          <span>CH.04 · DECISIONS &amp; OWNERSHIP</span>
+          <span class="pg-num">14 / 15</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 15 : CLOSING & CONTACT SHEET ==================== -->
+    <section class="page ch-overview">
+      <div class="spine"></div>
+      <div class="page-body">
+        <div class="running-header mono">
+          <span><span class="ch-pill">CLOSING</span> &nbsp;지원자 정보 · 저장소 안내</span>
+          <span>YUN SEHO · 2026</span>
+        </div>
+
+        <div class="content" style="justify-content: space-between;">
+          <div class="panel-dark" style="padding: 9mm 8mm; border-top: 3.5px solid #2563eb;">
+            <p class="kicker mono" style="color: #93c5fd;">CLOSING STATEMENT</p>
+            <h2 style="font-size: 25pt; line-height: 1.22; font-weight: 800; letter-spacing: -0.03em; margin: 2.5mm 0 0 0; color: #ffffff;">
+              실패와 경합을 견디는<br />
+              서버로 증명하겠습니다.
+            </h2>
+            <p style="font-size: 9.8pt; line-height: 1.68; color: #cbd5e1; margin: 4mm 0 0 0; max-width: 145mm;">
+              기능을 빠르게 붙이는 것만큼, 예외·장애·동시 요청 속에서도 데이터 무결성이 깨지지 않는 구조를 설계하고
+              코드와 테스트 근거로 설득하는 백엔드 개발자가 되겠습니다.
+            </p>
+          </div>
+
+          <div>
+            <p class="kicker mono" style="margin-bottom: 2.2mm;">PROFILE &amp; VERIFIED REPOSITORIES</p>
+            <table class="spec">
+              <tbody>
+                <tr>
+                  <td class="bold mono" style="width: 28%; color: var(--ink-muted);">NAME</td>
+                  <td class="bold">윤세호 / Seho Yun</td>
+                </tr>
+                <tr>
+                  <td class="bold mono" style="color: var(--ink-muted);">APPLYING ROLE</td>
+                  <td>Junior Backend Engineer (Java · Spring Boot)</td>
+                </tr>
+                <tr>
+                  <td class="bold mono" style="color: var(--ink-muted);">CORE STACK</td>
+                  <td>Java 21/25 · Spring Boot 3.5/4.1 · Spring Security · JPA · MySQL · JUnit 5</td>
+                </tr>
+                <tr>
+                  <td class="bold mono" style="color: var(--ink-muted);">GITHUB PROFILE</td>
+                  <td><a class="mono" href="https://github.com/yseho031018">https://github.com/yseho031018 ↗</a></td>
+                </tr>
+                <tr>
+                  <td class="bold mono" style="color: var(--ink-muted);"><span class="swatch-dot" style="background: var(--teal);"></span>CH.01 LOST QUEST</td>
+                  <td>
+                    <a class="mono" href="https://github.com/yseho031018/LOST_QUEST">github.com/yseho031018/LOST_QUEST ↗</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="bold mono" style="color: var(--ink-muted);"><span class="swatch-dot" style="background: var(--indigo);"></span>CH.02 CodingEdu</td>
+                  <td>
+                    <a class="mono" href="https://github.com/yseho031018/CodingEdu">GitHub ↗</a> ·
+                    <a class="mono" href="https://yseho031018.github.io/CodingEdu/demo/">Live Demo ↗</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="bold mono" style="color: var(--ink-muted);"><span class="swatch-dot" style="background: var(--copper);"></span>CH.03 My Music</td>
+                  <td>
+                    <a class="mono" href="https://github.com/yseho031018/MyMusic">github.com/yseho031018/MyMusic ↗</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="panel-accent" style="margin-top: 4.5mm;">
+              <p class="p-sm">
+                <strong>문서 검증 기준 준수:</strong>
+                본 문서는 A4 세로형 15쪽 · 검색/복사 가능한 벡터 텍스트 · 실제 클릭 가능한 24개 GitHub/데모 링크로 제작되었습니다.
+                모든 테스트 수치와 코드 발췌는 실제 GitHub 저장소 원본 기준이며, 상세 실행 방법은 각 저장소 README에서 확인하실 수 있습니다.
+              </p>
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 2mm;">
+            <span class="p" style="color: var(--ink-muted);">검토해 주셔서 감사합니다.</span>
+            <span class="mono" style="font-size: 9pt; font-weight: 700; color: var(--ink);">
+              YUN SEHO · BACKEND ENGINEER
+            </span>
+          </div>
+        </div>
+
+        <div class="running-footer mono">
+          <span>YUN SEHO · BACKEND ENGINEERING MONOGRAPH</span>
+          <span class="pg-num">15 / 15</span>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

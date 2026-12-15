@@ -1,0 +1,247 @@
+/* Only the exhibition stage uses this layout. Detail dialogs keep their own scroll area. */
+.exhibit {
+  width: min(100%, 1280px);
+  margin: auto;
+  padding: clamp(10px, 2dvh, 24px) clamp(16px, 3vw, 32px);
+  line-height: 1.5;
+}
+.exhibit:not(.lobby) p { line-height: 1.55; }
+.exhibit :is(button, a) { overflow-wrap: anywhere; }
+.exhibit .font-mono-tech { font-family: 'Pretendard Variable', system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.room-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(16px, 2.3vw, 36px);
+  align-items: center;
+}
+.room-panel { min-width: 0; }
+.panel-switch, .card-controls {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+  flex-wrap: wrap;
+  font-size: 15px;
+  font-weight: 600;
+}
+.panel-switch { display: none; }
+.card-controls { margin-top: 12px; }
+:is(.panel-switch, .card-controls) button {
+  min-width: 34px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: var(--surface-soft);
+  transition: background-color 180ms, color 180ms;
+}
+:is(.panel-switch, .card-controls) :is([aria-pressed=true], [aria-current]) {
+  background: var(--ink-primary);
+  color: var(--canvas);
+}
+.closing .room-panels { grid-template-columns: 1fr 1.1fr; }
+.lost .room-panels { row-gap: 0; }
+.lost .room-panel:last-child { grid-column: 1 / -1; }
+.lost .room-panel:nth-child(3) { grid-column: 1; grid-row: 1; }
+.lost .room-panels { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+
+/* The screenshot takes the space left after the tabs, captions and workflow. */
+.gallery-stage { container-type: size; }
+.exhibit:is(.lost, .coding) {
+  height: 100cqh;
+  display: flex;
+  flex-direction: column;
+}
+:is(.lost, .coding) .room-panels {
+  flex: 1;
+  min-height: 0;
+  grid-template-rows: minmax(auto, 1fr) auto;
+}
+.room-panel:has(.screen-column) {
+  align-self: stretch;
+  min-height: 0;
+  contain: size;
+}
+.screen-column, .screen-column .museum-frame, .screen-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.screen-column { height: 100%; justify-content: center; }
+.screen-column .museum-frame { flex-shrink: 1; }
+.screen-column :is(.screen-body, .museum-frame) > div:not(.screen-body),
+.screen-column > .grid { flex-shrink: 0; }
+.screen-window {
+  flex: 0 1 auto;
+  aspect-ratio: 16 / 10;
+  min-height: 100px;
+}
+.lost .screen-window { aspect-ratio: 5 / 4; }
+
+.coding .room-panel:last-child > div > .grid > div { flex-direction: column; gap: 2px; align-items: center; text-align: center; }
+.music .room-panels { grid-template-columns: 1.55fr 1fr; align-items: stretch; }
+.music .room-panel > div { height: 100%; }
+.music .room-panel:last-child h2 { font-size: 17px; }
+.study .room-panels { grid-template-columns: 1fr; gap: 14px; }
+.profile-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; }
+.profile-grid > div { grid-column: auto; }
+.tech-list { margin-top: 12px; }
+.study .studio-card { overflow-wrap: anywhere; }
+.study .card-pages p { font-size: 15px; }
+.study .card-pages button { text-align: left; }
+.study .card-controls button { text-align: center; }
+@media (max-height: 820px), (max-width: 1100px) {
+  .exhibit { padding-block: 10px; }
+  .exhibit:not(.lobby) p { font-size: 15px; line-height: 1.48; }
+  .exhibit .studio-card, .study .studio-card > div.flex-1 { padding: 12px; }
+  .study .studio-card:has(> div.flex-1) { padding: 0; }
+  .closing .room-panels { gap: 10px; }
+  .closing h1 { font-size: 30px; }
+  .closing .studio-card .space-y-3 > div { padding: 10px; }
+  .music > div:first-child, .study > div:first-child { flex-direction: row; flex-wrap: wrap; align-items: center; margin-bottom: 10px; padding-bottom: 10px; gap: 6px; }
+  .music .module-list > div { padding: 8px 12px; }
+  .music .music-player { padding: 12px; }
+  .study h1 { font-size: 22px; }
+  .study .profile-grid h2 { font-size: 18px; }
+  .lost .room-panel:last-child > div { margin-top: 10px; padding: 8px 12px; }
+  .lost .room-panel:last-child p { margin-top: 6px; }
+  .lost .room-panel:nth-child(2) p { margin-top: 6px; }
+  .coding .museum-frame > div:first-child > span { display: none; }
+  .coding .museum-frame > div:last-child > div { display: block; }
+}
+@media (min-width: 760px) and (max-width: 1100px) {
+  .exhibit { padding-inline: 16px; }
+  .lost .room-panels, .coding .room-panels { grid-template-columns: 1fr 1fr; }
+  .museum-frame .flex.shrink-0 { flex-shrink: 1; }
+  .lost .museum-frame > div { flex-direction: column; align-items: start; }
+  .music .room-panels { grid-template-columns: 1.25fr 1fr; }
+  .music .room-panel img { width: 72px; height: 72px; }
+  .music .music-player > div:first-child button { padding-inline: 7px; }
+  .music .music-player > div:first-child button svg + span { font-size: 14px; }
+  .closing .room-panel:nth-child(2) a { padding-inline: 12px; }
+}
+@media (max-width: 759px), (max-height: 625px) {
+  .room-panels, .exhibit .room-panels { display: block; }
+  :is(.lost, .coding) .room-panels {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0;
+  }
+  :is(.lost, .coding) .room-panel { width: 100%; }
+  .room-panel:has(.screen-column) { flex: 0 1 auto; contain: none; }
+  .room-panel[data-selected=false] { display: none; }
+  .panel-switch { display: flex; margin-bottom: 12px; }
+  .room-panel[data-selected=true] { animation: panel-in 200ms ease-out; }
+  .profile-grid { grid-template-columns: 1fr; gap: 8px; }
+  .study > div:first-child > div:first-child, .study .tech-picker > div:first-child > span { display: none; }
+  .study > div:first-child > div:last-child { display: flex; width: 100%; justify-content: space-between; }
+  .study > div:first-child button, .study .tech-picker button { padding: 6px 8px; }
+  .exhibit { max-width: 660px; }
+  .music .music-player { padding: 10px; }
+  .music .room-panel img { width: 60px; height: 60px; }
+  .music .music-player > div:first-child button { padding-inline: 6px; }
+  .music .music-player > div:first-child button > svg + span { font-size: 14px; }
+  .music .music-player > div:first-child button[aria-label] span,
+  .music .music-player > div:first-child > div svg { display: none; }
+  .music .music-player > div:first-child { gap: 2px; }
+  .music .music-player > div:last-child { padding-top: 8px; }
+  .music .music-player > div:last-child span { font-size: 14px; padding-inline: 5px; }
+  .music .music-player > div:nth-child(2) > div:last-child { text-align: left; }
+  .music .music-player > div:nth-child(2) > div:last-child > div:first-child { flex-wrap: wrap; }
+  .closing .room-panel:nth-child(2) > div > div { flex-direction: row; align-items: center; flex-wrap: wrap; }
+}
+@keyframes panel-in { from { opacity: .4; transform: translateY(4px); } }
+
+
+@media (max-width: 1100px), (max-height: 720px) {
+  .hall-actions { gap: 5px; }
+  .hall-actions button { padding: 8px; }
+  .music .music-player > div:first-child button[aria-label] span { display: none; }
+  .music .music-player > div:first-child > div button { padding-inline: 6px; }
+  .music .music-player > div:first-child > div svg { display: none; }
+  .music .music-player > div:last-child { gap: 6px; padding-top: 8px; }
+  .music .music-player > div:last-child span { padding-inline: 5px; }
+  .music .room-panel:last-child h2 { font-size: 16px; }
+  .music .module-list > div { padding: 6px 10px; }
+  .music .module-list > div > div { float: left; margin: 4px 6px 0 0; }
+  .music .module-list span { display: none; }
+  .music .room-panel:last-child p { margin-top: 2px; }
+  .study .card-pages .studio-card > div.flex-1 { padding: 10px; }
+  .study .card-pages .studio-card .border-t { margin-top: 6px; padding-top: 6px; }
+  .lost .room-panel:nth-child(2) h1, .coding h1 { margin-top: 4px; font-size: 27px; }
+  .lost .room-panel:nth-child(2) .grid { margin-top: 6px; padding-block: 6px; }
+  .lost .room-panel:last-child button { padding-inline: 6px; }
+  .lost .room-panel:last-child p strong { font-size: 14px; }
+}
+@media (max-width: 880px) {
+  .hall-actions button svg { display: none; }
+  .hall-actions { flex-wrap: nowrap; }
+  .hall-actions button { white-space: nowrap; }
+  .music .music-player > div:first-child { gap: 2px; }
+  .music .music-player > div:first-child button[aria-label] { padding: 7px; }
+  .music .room-panel:nth-child(2) > div > div { padding: 6px; }
+  .music .music-player > div:nth-child(2) { margin-block: 10px; }
+  .music .music-player > div:nth-child(2) h4 { font-size: 17px; }
+  .music .music-player > div:nth-child(2) p { line-height: 1.45; }
+  .lost .room-panel:nth-child(2) .grid > div { padding-inline: 5px; }
+  .lost .room-panel:last-child button span { margin-right: 3px; }
+  .study > div:first-child > div:first-child p { display: none; }
+  .study .profile-grid .studio-card { padding: 10px; }
+  .study .profile-grid p { margin-top: 6px; }
+  .study .card-controls { margin-top: 6px; }
+}
+@media (max-width: 759px) {
+  .music > div:first-child > div:first-child { gap: 6px; }
+  .music h1 { font-size: 24px; }
+  .music > div:first-child > div:first-child span:last-child { font-size: 14px; }
+  .music .music-player > div:nth-child(2) { display: block; }
+  .music .music-player > div:nth-child(2) > div:first-child { float: right; margin: 14px; }
+  .music .music-player > div:nth-child(2) > div:last-child > div:last-child { margin-top: 6px; height: 12px; }
+  .music .music-player > div:last-child > span { display: none; }
+  .closing .room-panel:nth-child(2) > div > div { margin-top: 12px; gap: 6px; }
+  .closing .room-panel:nth-child(2) > div > div a { padding: 9px 11px; }
+  .closing .studio-card > div:last-child { margin-top: 10px; padding-top: 8px; }
+  .closing .studio-card .space-y-3 > div { padding: 8px; }
+}
+@media (max-width: 359px), (max-width: 759px) and (max-height: 655px) {
+  .exhibit { padding: 5px 10px; }
+  .panel-switch { margin-bottom: 5px; }
+  .panel-switch button { padding: 5px 8px; }
+  .coding .room-panel:nth-child(2) .space-y-2 { margin-top: 6px; }
+  .coding .room-panel:nth-child(2) .space-y-2 button { padding: 5px 8px; }
+  .coding .room-panel:nth-child(2) .space-y-2 span.rounded-md { display: none; }
+  .coding .room-panel:last-child .grid > div { padding: 5px 3px; }
+  .coding .room-panel:last-child .grid > div > span { font-size: 14px; }
+  .lost .room-panel:nth-child(2) > div > div > div:first-child { padding-bottom: 2px; }
+  .lost .room-panel:nth-child(2) .grid .font-mono-tech { font-size: 16px; }
+  .hall-actions { margin-top: 5px; }
+  .hall-actions button { padding-inline: 6px; }
+  .closing .studio-card .space-y-3 > div { padding: 6px; gap: 4px; margin-bottom: 5px; }
+  .closing .studio-card .space-y-3 a { padding: 6px; }
+  .closing h1 { font-size: 23px; }
+  .closing .room-panel:nth-child(2) > div > div { padding: 6px; margin-top: 6px; }
+  .closing .room-panel:nth-child(2) > div > div a { padding: 5px 7px; }
+  .music .music-player > div:last-child { display: none; }
+  .music .music-player > div:nth-child(2) { margin-bottom: 0; }
+  .music .module-list > div { margin-bottom: 4px; padding: 4px 6px; }
+  .music .music-metrics { padding: 4px; }
+  .music .room-panel:last-child h2 { margin-top: 0; }
+  .music .room-panel:last-child p { font-size: 14px; }
+  .study .profile-grid .studio-card { padding: 6px; }
+  .study .profile-grid .studio-card h2 { margin-top: 4px; font-size: 16px; }
+  .study .profile-grid .studio-card > div { gap: 4px; }
+  .study .profile-grid dl > div { padding-block: 3px; }
+  .study .profile-grid .studio-card p { font-size: 14px; }
+}
+
+
+@media (max-width: 359px), (max-width: 759px) and (max-height: 655px) {
+  .closing .studio-card > div:last-child { margin-top: 4px; padding-top: 4px; }
+  .music .music-metrics { line-height: 1.15; }
+  .music .music-metrics .font-mono-tech { font-size: 15px; }
+  .music > div:first-child { margin-bottom: 4px; padding-bottom: 4px; }
+  .music > div:first-child .font-editorial { display: none; }
+  .music .room-panel:last-child > div { gap: 4px; }
+  .coding .room-panel:last-child .grid { margin-top: 5px; }
+  .lost .room-panel:nth-child(2) .font-editorial { display: none; }
+  .study .card-controls { gap: 2px; }
+}
+
