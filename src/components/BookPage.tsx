@@ -1,19 +1,6 @@
 import { useLayoutEffect, useRef, type ReactNode } from 'react'
 import { usePresence, usePresenceData } from 'motion/react'
 
-export interface PageTurn {
-  from: number
-  to: number
-  instant: boolean
-}
-
-interface BookPageProps {
-  index: number
-  total: number
-  label: string
-  children: ReactNode
-}
-
 // The fold starts at the bottom corner. Its upper edge catches up as the sheet settles.
 // Keep the printed face stationary and reveal the next page beneath the curved edge.
 function turnFrames(forward: boolean, aspectRatio: number) {
@@ -42,9 +29,9 @@ function turnFrames(forward: boolean, aspectRatio: number) {
   return { face, edge, paper }
 }
 
-export function BookPage({ index, total, label, children }: BookPageProps) {
+export function BookPage({ children }: { children: ReactNode }) {
   const [present, remove] = usePresence()
-  const { from, to, instant } = usePresenceData() as PageTurn
+  const direction = usePresenceData() as number
   const face = useRef<HTMLDivElement>(null)
   const edge = useRef<HTMLDivElement>(null)
   const paper = useRef<HTMLDivElement>(null)
@@ -54,14 +41,14 @@ export function BookPage({ index, total, label, children }: BookPageProps) {
     const sheet = face.current
     const crease = edge.current
     const back = paper.current
-    if (instant || from !== index || !sheet || !crease || !back || !sheet.animate) {
+    if (!direction || !sheet || !crease || !back || !sheet.animate) {
       remove?.()
       return
     }
 
-    const frames = turnFrames(to > from, sheet.clientWidth / Math.max(1, sheet.clientHeight))
+    const frames = turnFrames(direction > 0, sheet.clientWidth / Math.max(1, sheet.clientHeight))
     const timing: KeyframeAnimationOptions = {
-      duration: sheet.clientWidth < 760 ? 620 : 820,
+      duration: sheet.clientWidth < 760 ? 420 : 560,
       easing: 'cubic-bezier(.36,.06,.24,1)',
       fill: 'both',
     }
@@ -75,27 +62,22 @@ export function BookPage({ index, total, label, children }: BookPageProps) {
       counter.cancel()
       curl.cancel()
     }
-  }, [present, remove, from, to, instant, index])
+  }, [present, remove, direction])
 
   return (
-    <section aria-label={label} inert={!present}
-      style={!present && (instant || from !== index) ? { display: 'none' } : undefined}
-      className={present ? 'book-page' : 'book-page turning'}>
+    <div inert={!present} className={present ? 'book-page' : 'book-page turning'}>
       <div className="page-edge" ref={edge}>
-        <div className="page-mask" style={!present && to > from ? { left: '-100%' } : undefined}>
-          <div className="page-face" ref={face}>
-            {children}
-            <span className="page-folio" aria-hidden="true">
-              <em>{index + 1}</em>
-              <span>/</span>
-              <span>{total}</span>
-            </span>
+        <div className="page-mask" style={!present && direction > 0 ? { left: '-100%' } : undefined}>
+          <div className="reading-sheet" ref={face}>
+            <div className="mx-auto w-full max-w-[1400px] px-5 py-4 sm:px-8 sm:py-5">
+              {children}
+            </div>
           </div>
         </div>
         {!present && <div className="page-curl" ref={paper} aria-hidden="true">
           <div className="page-back" />
         </div>}
       </div>
-    </section>
+    </div>
   )
 }

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -14,7 +14,8 @@ import {
   X,
   ZoomIn,
 } from 'lucide-react'
-import { AnimatePresence, motion } from 'motion/react'
+import { BookPage } from './BookPage'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { PROJECTS, type ProjectCaseStudy, type ProjectSlug } from '../data/projects'
 import { ArchitectureDiagram } from './ArchitectureDiagram'
 import { CodeBlock } from './CodeBlock'
@@ -41,24 +42,6 @@ const METHOD_STYLES = {
   DELETE: 'bg-rose-600/12 text-rose-800 border-rose-600/25 dark:bg-rose-400/15 dark:text-rose-300 dark:border-rose-400/30',
 } as const
 
-const CONTENT_SLIDE_VARIANTS = {
-  enter: (dir: number) => ({
-    opacity: 0,
-    x: dir === 0 ? 0 : dir > 0 ? 34 : -34,
-    y: dir === 0 ? 12 : 0,
-  }),
-  center: {
-    opacity: 1,
-    x: 0,
-    y: 0,
-  },
-  exit: (dir: number) => ({
-    opacity: 0,
-    x: dir === 0 ? 0 : dir > 0 ? -24 : 24,
-    y: dir === 0 ? -8 : 0,
-  }),
-}
-
 export function ProjectModal({
   project,
   initialTab,
@@ -69,13 +52,13 @@ export function ProjectModal({
   onSelectProject,
 }: ProjectModalProps) {
   const [activeTab, setActiveTab] = useState<ModalTab>(initialTab)
-  const [slideDir, setSlideDir] = useState<number>(0)
+  const [turnDirection, setTurnDirection] = useState<number>(0)
   const [activeDeepDiveId, setActiveDeepDiveId] = useState<string>('')
   const [shotIndex, setShotIndex] = useState<number>(0)
   const [zoomImage, setZoomImage] = useState<{ src: string; title: string; caption: string } | null>(
     null,
   )
-  const scrollContainerRef = useRef<HTMLDivElement | null>(null)
+  const reduceMotion = useReducedMotion()
 
   useEffect(() => {
     if (!project) return
@@ -89,9 +72,6 @@ export function ProjectModal({
     setZoomImage(null)
   }, [project, initialTab, initialDeepDiveId, initialShotIndex])
 
-  useEffect(() => {
-    scrollContainerRef.current?.scrollTo({ top: 0, behavior: 'auto' })
-  }, [activeTab, project?.slug])
 
   useEffect(() => {
     if (!project) return
@@ -118,12 +98,12 @@ export function ProjectModal({
     if (nextTab === activeTab) return
     const curIdx = TAB_ORDER.indexOf(activeTab)
     const nxtIdx = TAB_ORDER.indexOf(nextTab)
-    setSlideDir(nxtIdx > curIdx ? 1 : -1)
+    setTurnDirection(nxtIdx > curIdx ? 1 : -1)
     setActiveTab(nextTab)
   }
 
   const handleProjectSwitch = (targetSlug: ProjectSlug, dir: number) => {
-    setSlideDir(dir)
+    setTurnDirection(dir)
     onSelectProject(targetSlug, activeTab)
   }
 
@@ -301,22 +281,9 @@ export function ProjectModal({
             </div>
           </header>
 
-          {/* Full-Width Reading Body with Directional Tab/Project Transitions */}
-          <div
-            ref={scrollContainerRef}
-            className="flex-1 overflow-x-hidden overflow-y-auto overscroll-y-contain"
-          >
-            <div className="mx-auto w-full max-w-[1400px] px-5 py-4 sm:px-8 sm:py-5">
-              <AnimatePresence mode="wait" custom={slideDir} initial={false}>
-                <motion.div
-                  key={`${project.slug}-${activeTab}`}
-                  custom={slideDir}
-                  variants={CONTENT_SLIDE_VARIANTS}
-                  initial="enter"
-                  animate="center"
-                  exit="exit"
-                  transition={{ duration: 0.19, ease: [0.22, 1, 0.36, 1] }}
-                >
+          <div className="relative min-h-0 flex-1 overflow-hidden">
+            <AnimatePresence custom={reduceMotion ? 0 : turnDirection} initial={false}>
+              <BookPage key={`${project.slug}-${activeTab}`}>
                   {/* TAB 1: ARCHITECTURE & OWNERSHIP */}
                   {activeTab === 'architecture' && (
                     <div className="space-y-4">
@@ -810,9 +777,8 @@ export function ProjectModal({
                       </aside>
                     </div>
                   )}
-                </motion.div>
-              </AnimatePresence>
-            </div>
+              </BookPage>
+            </AnimatePresence>
           </div>
 
           {/* Full-Resolution Lightbox Overlay with Smooth Fade & Scale */}
