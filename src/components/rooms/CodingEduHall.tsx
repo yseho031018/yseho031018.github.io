@@ -19,36 +19,33 @@ const TECHNICAL_PILLARS = [
   {
     id: 'csrf',
     tag: 'Security 6',
-    title: '첫 요청부터 정상적으로 저장하기',
-    body: '화면을 열 때 CSRF 쿠키를 발급해 첫 저장이 거부되는 문제를 해결했습니다.',
+    title: '첫 저장 요청 오류 해결',
+    body: '화면을 열 때 CSRF 쿠키를 미리 발급해 첫 저장이 거부되지 않게 했습니다.',
   },
   {
     id: 'schema',
     tag: '16 Tables',
     title: '학습 기록 중복 방지',
-    body: 'DB에 복합 UNIQUE 제약을 걸어 강의 완료와 챌린지 참여를 한 번만 기록합니다.',
+    body: '복합 UNIQUE 제약으로 강의 완료와 챌린지 참여를 한 번만 기록합니다.',
   },
   {
     id: 'boot4',
     tag: 'Boot 4.1 · AI',
-    title: 'AI 응답이 늦어질 때의 대처',
-    body: 'Gemini 응답이 늦으면 다음 모델로 전환해 다른 학습 기능의 지연을 줄입니다.',
+    title: 'AI 응답 지연 대응',
+    body: 'Gemini 응답이 늦으면 다른 모델로 전환해 학습 기능의 지연을 줄입니다.',
   },
 ] as const
 
 export function CodingEduHall({ room, project, isDark, onOpenModal }: CodingEduHallProps) {
   const [shotIndex, setShotIndex] = useState(0)
-  const [pillarIndex, setPillarIndex] = useState(0)
 
   const shots = project.screenshots
   const activeShot = shots[shotIndex] ?? shots[0]
-  const activePillar = TECHNICAL_PILLARS[pillarIndex]
   const accentText = isDark ? room.theme.accentTextDark : room.theme.accentTextLight
 
   return (
     <div className="exhibit coding">
       <RoomPanels labels={["개요","서비스 화면"]}>
-        {/* Left 5 cols: Editorial Story & Compact 3-Pillar Selector */}
         <div className="flex flex-col justify-between lg:col-span-5">
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2">
@@ -85,54 +82,19 @@ export function CodingEduHall({ room, project, isDark, onOpenModal }: CodingEduH
               강의와 퀴즈를 잇는 학습 플랫폼입니다. Spring Boot 4.1 전환과 학습 기록 중복 방지를 맡았습니다.
             </p>
 
-            {/* Compact Interactive 3-Pillar Accordion */}
-            <div className="mt-3.5 space-y-2">
-              {TECHNICAL_PILLARS.map((pillar, idx) => {
-                const selected = idx === pillarIndex
-                return (
-                  <button
-                    key={pillar.id}
-                    type="button"
-                    aria-expanded={selected}
-                    onClick={() => setPillarIndex(idx)}
-                    className={`w-full rounded-xl border px-3.5 py-2.5 text-left transition ${
-                      selected
-                        ? 'border-[var(--border-strong)] bg-[var(--surface)] shadow-xs'
-                        : 'border-[var(--border-subtle)] bg-[var(--surface)]/55 hover:bg-[var(--surface)]/85'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-[15px] font-bold text-[var(--ink-primary)]">
-                        {pillar.title}
-                      </span>
-                      <span
-                        className="rounded-md px-2 py-0.5 font-mono-tech text-[14px] font-semibold"
-                        style={{
-                          backgroundColor: selected
-                            ? isDark
-                              ? 'rgba(129,140,248,0.18)'
-                              : 'rgba(79,70,229,0.11)'
-                            : 'var(--surface-soft)',
-                          color: selected ? accentText : 'var(--ink-muted)',
-                        }}
-                      >
-                        {pillar.tag}
-                      </span>
-                    </div>
-                    {selected && (
-                      <motion.p
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ duration: 0.2 }}
-                        className="mt-1.5 text-[15px] leading-relaxed text-[var(--ink-secondary)]"
-                      >
-                        {activePillar.body}
-                      </motion.p>
-                    )}
-                  </button>
-                )
-              })}
-            </div>
+            <ul className="coding-notes">
+              {TECHNICAL_PILLARS.map((pillar) => (
+                <li key={pillar.id}>
+                  <div className="flex items-baseline justify-between gap-2">
+                    <h2 className="text-[16px] font-bold text-[var(--ink-primary)]">{pillar.title}</h2>
+                    <span className="font-mono-tech text-[14px] font-semibold" style={{ color: accentText }}>
+                      {pillar.tag}
+                    </span>
+                  </div>
+                  <p className="text-[15px] text-[var(--ink-secondary)]">{pillar.body}</p>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div className="hall-actions mt-3 flex flex-wrap items-center gap-2">

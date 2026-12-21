@@ -18,41 +18,41 @@ const WORKFLOW_STEPS = [
     code: '01',
     state: 'PENDING',
     label: '반환 요청',
-    guard: 'findLocked() 행 잠금',
-    detail: '한 물건에 대해 하나의 요청만 접수하고, 주인만 알 수 있는 특징을 질문합니다.',
+    headline: '한 물건에 두 사람이 요청하면?',
+    detail: '먼저 들어온 요청이 처리될 때까지 해당 물건의 DB 행을 잠급니다. 다음 요청은 접수 여부를 다시 확인합니다.',
   },
   {
     code: '02',
     state: 'OWNER_VERIFIED',
     label: '특징 검증',
-    guard: '오답 5회 시 잠금',
-    detail: '답이 틀릴 때마다 실패 횟수를 별도로 저장합니다. 다섯 번 틀리면 더 이상 답을 제출할 수 없습니다.',
+    headline: '다섯 번 틀리면 추가 시도를 막습니다',
+    detail: '주인만 아는 특징을 묻고, 답이 틀려도 오답 횟수는 따로 저장합니다. 다섯 번째 오답부터는 정답을 입력해도 차단합니다.',
   },
   {
     code: '03',
     state: 'APPROVED',
     label: 'HMAC QR 발급',
-    guard: 'DB 원문 미저장 · 30분 만료',
-    detail: 'DB에는 임의의 값만 저장하고, 위조 여부를 확인할 수 있도록 QR에 메시지 인증 코드(HMAC)를 넣습니다.',
+    headline: '30분 동안 한 번만 쓰는 QR',
+    detail: '서버에서 HMAC으로 위조 여부를 확인합니다. DB에는 QR 원문 대신 발급할 때 만든 임의의 값만 저장합니다.',
   },
   {
     code: '04',
     state: 'QR_VERIFIED',
     label: '현장 1회 스캔',
-    guard: '상수 시간 비교 · 동시 8건 중 1건 성공',
-    detail: '현장에서 QR을 확인하는 즉시 사용 처리합니다. 같은 QR을 동시에 8번 스캔한 테스트에서도 한 번만 승인됐습니다.',
+    headline: '동시에 8번 스캔해도 승인은 1번',
+    detail: '먼저 승인된 요청이 QR을 사용 처리한 뒤 다음 요청을 확인합니다. 테스트에서 나머지 7건은 모두 거절됐습니다.',
   },
   {
     code: '05',
     state: 'COMPLETED',
     label: '관리자 확정',
-    guard: 'DB 역할 재조회 · 50 XP 멱등성',
-    detail: '관리자 권한을 DB에서 다시 확인하고 반환을 확정합니다. 같은 요청을 반복해도 보상은 한 번만 지급합니다.',
+    headline: '완료 요청 6건에도 보상은 한 번',
+    detail: '관리자 권한을 다시 확인하고 반환을 확정합니다. 동시 요청 6건에 모두 성공으로 응답했지만 50 XP 지급 기록은 한 건만 남았습니다.',
   },
 ] as const
 
 const SCENE_SHORT_LABELS = ['메인 홈', '통합 검색', 'AI 매칭', '사진 비교']
-const STEP_DURATION_MS = 4500
+const STEP_DURATION_MS = 8000
 
 const STEP_SLIDE_VARIANTS = {
   enter: (dir: number) => ({
@@ -112,6 +112,19 @@ export function LostQuestHall({ room, project, isDark, onOpenModal }: LostQuestH
   const activeStep = WORKFLOW_STEPS[stepIndex]
   const accentText = isDark ? room.theme.accentTextDark : room.theme.accentTextLight
 
+  const stepNote = (
+    <section className="return-note" aria-label="반환 단계 설명" aria-live={isRunning ? 'off' : 'polite'} aria-atomic="true">
+      <div className="return-caption">반환 과정　{activeStep.code} / 05　·　{activeStep.label}</div>
+      <AnimatePresence initial={false} custom={slideDir} mode="popLayout">
+        <motion.div key={activeStep.state} custom={slideDir} variants={STEP_SLIDE_VARIANTS}
+          initial="enter" animate="center" exit="exit" transition={{ duration: reduceMotion ? 0 : 0.2 }}>
+          <h2>{activeStep.headline}</h2>
+          <p>{activeStep.detail}</p>
+        </motion.div>
+      </AnimatePresence>
+    </section>
+  )
+
   return (
     <div className="exhibit lost">
       {/* Main Split: Compact 16:9 Daylight Frame + Open Wall Placard */}
@@ -143,16 +156,13 @@ export function LostQuestHall({ room, project, isDark, onOpenModal }: LostQuestH
               {project.tagline}
             </p>
 
-            <p
-              className="mt-3 border-l-[3px] pl-3 text-[15px] font-semibold leading-snug text-[var(--ink-primary)]"
-              style={{ borderColor: accentText }}
-            >
-              {project.engineeringQuestion}
-            </p>
-
-            <p className="mt-3 text-[15px] leading-[1.68] text-[var(--ink-secondary)]">
-              {project.systemSolution}
-            </p>
+            {stepNote}
+            <div className="return-overview">
+              <p className="mt-3 border-l-[3px] pl-3 font-semibold" style={{ borderColor: accentText }}>
+                {project.engineeringQuestion}
+              </p>
+              <p className="mt-3 text-[15px] text-[var(--ink-secondary)]">{project.systemSolution}</p>
+            </div>
 
             {/* Hairline Proof Numbers */}
             <div className="mt-3.5 grid grid-cols-3 divide-x divide-[var(--border-subtle)] border-t border-b border-[var(--border-subtle)] py-2.5">
@@ -258,49 +268,17 @@ export function LostQuestHall({ room, project, isDark, onOpenModal }: LostQuestH
         </div>
 
 
-      {/* Bottom Compact Interactive Exhibit: 5-Stage Return Workflow */}
-      <div
-        className="mt-3.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface)]/90 px-4 py-3"
+      <div className="return-controls" role="group" aria-label="반환 과정"
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
         onFocus={() => setIsFocused(true)}
-        onBlur={(e) => {
-          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
-            setIsFocused(false)
-          }
+        onBlur={e => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setIsFocused(false)
         }}
       >
-        <div className="flex flex-col justify-between gap-1.5 sm:flex-row sm:items-center">
-          <div className="flex flex-wrap items-center gap-2">
-            <span
-              className="rounded-md px-2 py-0.5 font-mono-tech text-[14px] font-bold"
-              style={{
-                backgroundColor: isDark ? 'rgba(45,212,191,0.14)' : 'rgba(13,148,136,0.11)',
-                color: accentText,
-              }}
-            >
-              01 — 05
-            </span>
-            <span className="text-[14px] font-bold text-[var(--ink-primary)]">
-              반환 과정
-            </span>
-          </div>
-          <div className="flex items-center gap-2.5 overflow-hidden">
-            <AnimatePresence mode="wait" custom={slideDir} initial={false}>
-              <motion.span
-                key={activeStep.state}
-                custom={slideDir}
-                variants={STEP_SLIDE_VARIANTS}
-                initial="enter"
-                animate="center"
-                exit="exit"
-                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                className="font-mono-tech text-[14px] font-semibold"
-                style={{ color: accentText }}
-              >
-                {activeStep.guard}
-              </motion.span>
-            </AnimatePresence>
+        {stepNote}
+        <div className="return-heading">
+          <span>반환 과정</span>
             <button
               type="button"
               onClick={handleToggleAutoPlay}
@@ -310,10 +288,8 @@ export function LostQuestHall({ room, project, isDark, onOpenModal }: LostQuestH
             >
               {autoPlay ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
             </button>
-          </div>
         </div>
-
-        <div className="mt-2 grid grid-cols-2 gap-1.5 sm:grid-cols-5">
+        <div className="return-steps">
           {WORKFLOW_STEPS.map((step, idx) => {
             const active = idx === stepIndex
             return (
@@ -348,26 +324,6 @@ export function LostQuestHall({ room, project, isDark, onOpenModal }: LostQuestH
               </button>
             )
           })}
-        </div>
-
-        <div className="overflow-hidden">
-          <AnimatePresence mode="wait" custom={slideDir} initial={false}>
-            <motion.p
-              key={activeStep.state}
-              custom={slideDir}
-              variants={STEP_SLIDE_VARIANTS}
-              initial="enter"
-              animate="center"
-              exit="exit"
-              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-3 text-[15px] leading-relaxed text-[var(--ink-secondary)]"
-            >
-              <strong className="font-mono-tech mr-1.5 text-[var(--ink-primary)]">
-                [{activeStep.state}]
-              </strong>
-              {activeStep.detail}
-            </motion.p>
-          </AnimatePresence>
         </div>
       </div>
       </RoomPanels>
