@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, MotionConfig, motion, useReducedMotion } from 'motion/react'
-import { BookPage } from './components/BookPage'
+import { GalleryRoom } from './components/GalleryRoom'
 import { FloorDock } from './components/FloorDock'
 import { GalleryHeader } from './components/GalleryHeader'
 import { ProjectModal, type ModalTab } from './components/ProjectModal'
@@ -22,16 +22,13 @@ interface ModalState {
 
 export function App() {
   const reduceMotion = useReducedMotion()
-  const [roomIndex, setRoomIndex] = useState(0)
+  const [roomIndex, setRoomIndex] = useState(() => {
+    const id = window.location.hash.match(/^#(?:room|project)\/([a-z0-9-]+)$/)?.[1]
+    return Math.max(0, EXHIBITION_ROOMS.findIndex(room => room.id === id))
+  })
   const [fromIndex, setFromIndex] = useState(-1)
   const [modal, setModal] = useState<ModalState>({ slug: null, tab: 'architecture' })
-  const [isDark, setIsDark] = useState<boolean>(() => {
-    try {
-      return window.localStorage.getItem('portfolio-theme') === 'dark'
-    } catch {
-      return false
-    }
-  })
+  const [isDark, setIsDark] = useState(() => document.documentElement.classList.contains('dark'))
 
   const stageRef = useRef<HTMLElement | null>(null)
   const touchStartRef = useRef<{ x: number; y: number } | null>(null)
@@ -200,9 +197,9 @@ export function App() {
           >
             <AnimatePresence
               initial={false}
-              custom={{ from: fromIndex, to: roomIndex, instant: Boolean(reduceMotion || modal.slug) }}
+              custom={{ from: fromIndex, to: roomIndex, instant: Boolean(reduceMotion) }}
             >
-              <BookPage
+              <GalleryRoom
                 key={currentRoom.id}
                 index={roomIndex}
                 total={EXHIBITION_ROOMS.length}
@@ -251,7 +248,7 @@ export function App() {
                 )}
 
                 {currentRoom.id === 'epilogue' && <EpilogueRoom onGoToRoom={goToRoom} />}
-              </BookPage>
+              </GalleryRoom>
             </AnimatePresence>
           </main>
 

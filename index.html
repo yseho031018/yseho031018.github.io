@@ -1,9 +1,19 @@
 <!doctype html>
-<html lang="ko" class="scroll-smooth">
+<html lang="ko" class="scroll-smooth dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#F6F5F0" />
+    <meta name="theme-color" content="#1b1b19" />
+    <script>
+      try {
+        if (localStorage.getItem('portfolio-theme') === 'light') {
+          document.documentElement.classList.remove('dark')
+          document.querySelector('meta[name="theme-color"]').content = '#F6F5F0'
+        }
+      } catch {
+        // Keep the default theme when storage is unavailable.
+      }
+    </script>
     <meta
       name="description"
       content="윤세호 포트폴리오 — Java · Spring Boot 백엔드 구조 설계와 사용자 중심 제품 경험(LOST QUEST · CodingEdu · My Music)"
