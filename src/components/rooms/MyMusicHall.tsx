@@ -94,8 +94,8 @@ export function MyMusicHall({ room, project, isDark, onOpenModal }: MyMusicHallP
 
       {/* Main Split: Dark Acoustic Console (8 cols) + Compact Blueprint Rail (4 cols) */}
       <RoomPanels labels={["플레이어","구현 방식"]}>
-        <div className="flex flex-col lg:col-span-8">
-          <div className="flex flex-1 flex-col justify-between overflow-hidden rounded-2xl border border-amber-900/20 bg-[#1B1815] p-3 shadow-xl sm:p-3.5">
+        <div className="console-wall flex flex-col lg:col-span-8">
+          <div className="console-frame flex flex-1 flex-col justify-between overflow-hidden border p-3 sm:p-3.5">
             <div className="flex-1">
               <MyMusicVisualPreview compact />
             </div>
