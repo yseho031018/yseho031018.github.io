@@ -205,9 +205,6 @@
   .exhibit { padding: 5px 10px; }
   .panel-switch { margin-bottom: 5px; }
   .panel-switch button { padding: 5px 8px; }
-  .coding .room-panel:nth-child(2) .space-y-2 { margin-top: 6px; }
-  .coding .room-panel:nth-child(2) .space-y-2 button { padding: 5px 8px; }
-  .coding .room-panel:nth-child(2) .space-y-2 span.rounded-md { display: none; }
   .coding .room-panel:last-child .grid > div { padding: 5px 3px; }
   .coding .room-panel:last-child .grid > div > span { font-size: 14px; }
   .lost .room-panel:nth-child(2) > div > div > div:first-child { padding-bottom: 2px; }
